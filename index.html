@@ -1,0 +1,2693 @@
+<!DOCTYPE html>
+<html lang="vi" class="light" data-palette="rose-peach">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOEIC Pastel Studio — Học Từ Vựng & Flashcard Thông Minh (Mệnh Hỏa)</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter cho tiếng Việt sắc nét -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* =====================================================================
+           HỆ THỐNG BẢNG MÀU PASTEL MỆNH HỎA (2008) - SÁNG & TỐI
+           ===================================================================== */
+        :root, [data-palette="rose-peach"] {
+            --bg-main: #FFF9F7;
+            --bg-card: #FFFFFF;
+            --bg-soft: #FFF0EC;
+            --bg-pill: #FFE2DA;
+            --text-primary: #3D2226;
+            --text-secondary: #7D555B;
+            --accent: #E86F7C;
+            --accent-hover: #D45563;
+            --accent-2: #F4978E;
+            --accent-soft: rgba(232, 111, 124, 0.14);
+            --border-color: #F8D5D0;
+            --shadow-soft: 0 10px 30px -6px rgba(232, 111, 124, 0.16);
+        }
+
+        [data-palette="coral-warm"] {
+            --bg-main: #FFF8F6;
+            --bg-card: #FFFFFF;
+            --bg-soft: #FFEDE8;
+            --bg-pill: #FFDAD0;
+            --text-primary: #3E211B;
+            --text-secondary: #7E544C;
+            --accent: #F07167;
+            --accent-hover: #D9574D;
+            --accent-2: #F79D84;
+            --accent-soft: rgba(240, 113, 103, 0.15);
+            --border-color: #F7CFC4;
+            --shadow-soft: 0 10px 30px -6px rgba(240, 113, 103, 0.16);
+        }
+
+        [data-palette="peach-milk"] {
+            --bg-main: #FFFBF7;
+            --bg-card: #FFFFFF;
+            --bg-soft: #FFF1E4;
+            --bg-pill: #FFE3CA;
+            --text-primary: #3E271A;
+            --text-secondary: #7C5B48;
+            --accent: #EB8258;
+            --accent-hover: #D4693F;
+            --accent-2: #F4A261;
+            --accent-soft: rgba(235, 130, 88, 0.15);
+            --border-color: #F6D8BE;
+            --shadow-soft: 0 10px 30px -6px rgba(235, 130, 88, 0.16);
+        }
+
+        [data-palette="fire-lavender"] {
+            --bg-main: #FCF8FC;
+            --bg-card: #FFFFFF;
+            --bg-soft: #F7ECF8;
+            --bg-pill: #EED9F0;
+            --text-primary: #362139;
+            --text-secondary: #705274;
+            --accent: #C86D9D;
+            --accent-hover: #B05384;
+            --accent-2: #B388EB;
+            --accent-soft: rgba(200, 109, 157, 0.15);
+            --border-color: #E8CCE9;
+            --shadow-soft: 0 10px 30px -6px rgba(200, 109, 157, 0.16);
+        }
+
+        /* Chế độ Tối (Dark Mode) giữ sắc ấm Pastel Mệnh Hỏa */
+        html.dark {
+            --bg-main: #1A1315;
+            --bg-card: #251B1E;
+            --bg-soft: #302226;
+            --bg-pill: #3E2B31;
+            --text-primary: #F9ECEE;
+            --text-secondary: #C5A8AE;
+            --accent: #FF8A95;
+            --accent-hover: #FFA6AF;
+            --accent-2: #FFAB91;
+            --accent-soft: rgba(255, 138, 149, 0.18);
+            --border-color: #443036;
+            --shadow-soft: 0 12px 32px -4px rgba(0, 0, 0, 0.48);
+        }
+
+        html.dark[data-palette="coral-warm"] {
+            --accent: #FF8A80;
+            --accent-hover: #FFA49C;
+        }
+
+        html.dark[data-palette="peach-milk"] {
+            --accent: #FFAB80;
+            --accent-hover: #FFC09E;
+        }
+
+        html.dark[data-palette="fire-lavender"] {
+            --accent: #E28FBE;
+            --accent-hover: #F0AAD2;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        .pastel-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-soft);
+            transition: all 0.25s ease;
+        }
+
+        .pastel-soft {
+            background-color: var(--bg-soft);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-accent {
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            color: #FFFFFF;
+            box-shadow: 0 6px 18px -4px var(--accent-soft);
+        }
+        .btn-accent:hover {
+            filter: brightness(1.04);
+            transform: translateY(-1px);
+        }
+
+        .text-accent {
+            color: var(--accent);
+        }
+
+        .bg-accent-soft {
+            background-color: var(--accent-soft);
+        }
+
+        .border-accent {
+            border-color: var(--accent) !important;
+        }
+
+        /* Hiệu ứng lật thẻ 3D mượt mà */
+        .perspective-1000 {
+            perspective: 1200px;
+        }
+
+        .flashcard-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+
+        .flashcard-inner.is-flipped {
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-face {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 1.75rem;
+        }
+
+        .flashcard-back {
+            transform: rotateY(180deg);
+            background: linear-gradient(145deg, var(--bg-soft), var(--bg-card));
+        }
+
+        /* Thanh cuộn tinh tế */
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent);
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+        .animate-shake {
+            animation: shake 0.35s ease-in-out;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.93); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @media print {
+            header, nav, #filterBar, footer, .no-print {
+                display: none !important;
+            }
+            body {
+                background: #fff !important;
+                color: #000 !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+    <!-- Thông báo nổi (Toast Notification) -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+
+    <!-- Modal Xác nhận Tùy chỉnh -->
+    <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+        <div class="pastel-card rounded-3xl max-w-md w-full p-6 animate-pop">
+            <div class="flex items-center gap-3 mb-3">
+                <div class="w-11 h-11 rounded-2xl bg-accent-soft text-accent flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-fire-flame-curved"></i>
+                </div>
+                <h3 id="confirmTitle" class="font-display font-bold text-lg">Xác nhận thao tác</h3>
+            </div>
+            <p id="confirmMessage" class="text-sm opacity-80 leading-relaxed mb-6">Bạn có chắc chắn muốn thực hiện thao tác này không?</p>
+            <div class="flex justify-end gap-3">
+                <button id="confirmCancelBtn" class="px-4 py-2.5 rounded-xl font-medium text-sm pastel-soft hover:opacity-80 transition">Hủy bỏ</button>
+                <button id="confirmOkBtn" class="px-5 py-2.5 rounded-xl font-semibold text-sm btn-accent transition">Đồng ý</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Chỉnh sửa Từ vựng -->
+    <div id="editModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+        <div class="pastel-card rounded-3xl max-w-lg w-full p-6 animate-pop">
+            <div class="flex items-center justify-between mb-5">
+                <h3 class="font-display font-bold text-xl flex items-center gap-2">
+                    <i class="fa-solid fa-pen-to-square text-accent"></i>
+                    Chỉnh sửa từ vựng
+                </h3>
+                <button onclick="closeEditModal()" class="w-9 h-9 rounded-xl pastel-soft flex items-center justify-center hover:opacity-80 transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form id="editWordForm" class="space-y-4">
+                <input type="hidden" id="editWordId">
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5 opacity-75">Từ / Cụm từ tiếng Anh *</label>
+                    <input type="text" id="editEn" required class="w-full px-4 py-3 rounded-xl pastel-soft focus:outline-none focus:ring-2 focus:ring-[var(--accent)] font-medium">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5 opacity-75">Từ loại *</label>
+                        <select id="editPos" class="w-full px-4 py-3 rounded-xl pastel-soft focus:outline-none focus:ring-2 focus:ring-[var(--accent)] font-medium">
+                            <option value="n.">n. (Danh từ)</option>
+                            <option value="v.">v. (Động từ)</option>
+                            <option value="adj.">adj. (Tính từ)</option>
+                            <option value="adv.">adv. (Trạng từ)</option>
+                            <option value="n. phrase">n. phrase (Cụm danh từ)</option>
+                            <option value="v. phrase">v. phrase (Cụm động từ)</option>
+                            <option value="adj. phrase">adj. phrase (Cụm tính từ)</option>
+                            <option value="adv. phrase">adv. phrase (Cụm trạng từ)</option>
+                            <option value="prep. phrase">prep. phrase (Cụm giới từ)</option>
+                            <option value="phrase">phrase (Cụm từ)</option>
+                            <option value="adv./conj.">adv./conj. (Trạng/Liên từ)</option>
+                            <option value="adj./n.">adj./n. (Tính/Danh từ)</option>
+                            <option value="n./v.">n./v. (Danh/Động từ)</option>
+                            <option value="n./adj.">n./adj. (Danh/Tính từ)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5 opacity-75">Buổi học / Chủ đề *</label>
+                        <input type="text" id="editTopic" list="topicSuggestions" required class="w-full px-4 py-3 rounded-xl pastel-soft focus:outline-none focus:ring-2 focus:ring-[var(--accent)] font-medium">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5 opacity-75">Nghĩa tiếng Việt *</label>
+                    <input type="text" id="editVi" required class="w-full px-4 py-3 rounded-xl pastel-soft focus:outline-none focus:ring-2 focus:ring-[var(--accent)] font-medium">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5 opacity-75">Ghi chú / Ví dụ ngữ cảnh (tùy chọn)</label>
+                    <input type="text" id="editNote" placeholder="VD: Thường gặp trong Part 3 chủ đề công sở..." class="w-full px-4 py-2.5 rounded-xl pastel-soft focus:outline-none focus:ring-2 focus:ring-[var(--accent)] text-sm">
+                </div>
+                <div class="flex items-center gap-5 pt-1">
+                    <label class="flex items-center gap-2 text-sm font-medium cursor-pointer">
+                        <input type="checkbox" id="editMastered" class="w-4 h-4 accent-[var(--accent)] rounded">
+                        <span>Đã thuộc từ này</span>
+                    </label>
+                    <label class="flex items-center gap-2 text-sm font-medium cursor-pointer">
+                        <input type="checkbox" id="editStarred" class="w-4 h-4 accent-amber-500 rounded">
+                        <span>Đánh dấu yêu thích (★)</span>
+                    </label>
+                </div>
+                <div class="flex justify-end gap-3 pt-3">
+                    <button type="button" onclick="closeEditModal()" class="px-4 py-2.5 rounded-xl font-medium text-sm pastel-soft">Hủy</button>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl font-semibold text-sm btn-accent transition">Lưu thay đổi</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         HEADER & BẢNG THỐNG KÊ MỆNH HỎA PASTEL
+         ===================================================================== -->
+    <header class="sticky top-0 z-30 backdrop-blur-md bg-[var(--bg-main)]/90 border-b border-[var(--border-color)]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Logo & Thương hiệu -->
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl btn-accent flex items-center justify-center shadow-md">
+                    <i class="fa-solid fa-fire-flame-curved text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="font-display font-extrabold text-lg sm:text-xl tracking-tight leading-none">
+                        TOEIC <span class="text-accent">Pastel</span> Studio
+                    </h1>
+                    <p class="text-[11px] opacity-75 mt-1">Mệnh Hỏa Edition • 251 từ vựng chuẩn TOEIC</p>
+                </div>
+            </div>
+
+            <!-- Dashboard Thống kê nhanh -->
+            <div class="flex flex-wrap items-center gap-2 order-3 xl:order-2 w-full xl:w-auto justify-between sm:justify-start">
+                <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-2xl pastel-soft text-xs">
+                    <span class="w-2 h-2 rounded-full bg-[var(--accent)]"></span>
+                    <span class="opacity-75">Tổng:</span>
+                    <strong id="statTotal" class="font-bold">251</strong>
+                </div>
+                <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-2xl pastel-soft text-xs">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    <span class="opacity-75">Đã thuộc:</span>
+                    <strong id="statMastered" class="font-bold text-emerald-600 dark:text-emerald-400">0</strong>
+                </div>
+                <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-2xl pastel-soft text-xs">
+                    <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                    <span class="opacity-75">Cần ôn:</span>
+                    <strong id="statLearning" class="font-bold text-amber-600 dark:text-amber-400">251</strong>
+                </div>
+                <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-2xl pastel-soft text-xs" title="Chuỗi ngày học liên tiếp">
+                    <i class="fa-solid fa-fire text-orange-500"></i>
+                    <strong id="statStreak" class="font-bold text-orange-600 dark:text-orange-400">1 ngày</strong>
+                </div>
+                <!-- Thanh tiến độ % -->
+                <div class="hidden md:flex items-center gap-2 pl-1">
+                    <div class="w-20 h-2.5 rounded-full bg-[var(--bg-pill)] overflow-hidden">
+                        <div id="statProgressBar" class="h-full btn-accent rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                    <span id="statPercent" class="text-xs font-bold text-accent">0%</span>
+                </div>
+            </div>
+
+            <!-- Bộ chọn Bảng màu Pastel Mệnh Hỏa + Giọng đọc UK/US + Sáng/Tối -->
+            <div class="flex items-center gap-2 order-2 xl:order-3">
+                <!-- Chọn tông màu Pastel Mệnh Hỏa -->
+                <div class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-2xl pastel-card" title="Chọn tông màu Pastel Mệnh Hỏa">
+                    <button onclick="setPalette('rose-peach')" data-p="rose-peach" class="palette-dot w-4 h-4 rounded-full bg-[#E86F7C] ring-2 ring-offset-1 ring-[#E86F7C] transition" title="Hồng Đào Pastel"></button>
+                    <button onclick="setPalette('coral-warm')" data-p="coral-warm" class="palette-dot w-4 h-4 rounded-full bg-[#F07167] opacity-70 hover:opacity-100 transition" title="San Hô Ấm"></button>
+                    <button onclick="setPalette('peach-milk')" data-p="peach-milk" class="palette-dot w-4 h-4 rounded-full bg-[#EB8258] opacity-70 hover:opacity-100 transition" title="Cam Sữa"></button>
+                    <button onclick="setPalette('fire-lavender')" data-p="fire-lavender" class="palette-dot w-4 h-4 rounded-full bg-[#C86D9D] opacity-70 hover:opacity-100 transition" title="Oải Hương Lửa"></button>
+                </div>
+
+                <!-- Chọn giọng phát âm US / UK -->
+                <select id="voiceAccentSelect" onchange="saveVoicePref()" title="Chọn giọng phát âm tiếng Anh" class="px-2.5 py-2 rounded-2xl pastel-card text-xs font-bold focus:outline-none">
+                    <option value="en-US">🇺🇸 US</option>
+                    <option value="en-GB">🇬🇧 UK</option>
+                </select>
+
+                <!-- Nút Chuyển Giao Diện Sáng / Tối -->
+                <button id="themeToggleBtn" title="Chuyển chế độ Sáng / Tối" class="px-3.5 py-2 rounded-2xl pastel-card hover:border-accent flex items-center gap-2 text-xs sm:text-sm font-semibold transition">
+                    <i id="themeIcon" class="fa-solid fa-moon text-accent"></i>
+                    <span id="themeText" class="hidden md:inline">Giao diện Tối</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         KHU VỰC CHÍNH (6 CHẾ ĐỘ HỌC & QUẢN LÝ)
+         ===================================================================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+        
+        <!-- Thanh Điều Hướng 6 Chế Độ -->
+        <nav aria-label="Chế độ học tập" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+            <button onclick="switchTab('flashcard')" data-tab="flashcard" class="nav-tab flex items-center justify-center gap-2 py-3 px-4 rounded-2xl font-bold text-sm btn-accent transition">
+                <i class="fa-solid fa-clone"></i>
+                <span>Học Flashcard</span>
+            </button>
+            <button onclick="switchTab('quiz')" data-tab="quiz" class="nav-tab flex items-center justify-center gap-2 py-3 px-4 rounded-2xl font-semibold text-sm pastel-card hover:border-accent transition">
+                <i class="fa-solid fa-circle-question"></i>
+                <span>Trắc nghiệm</span>
+            </button>
+            <button onclick="switchTab('typing')" data-tab="typing" class="nav-tab flex items-center justify-center gap-2 py-3 px-4 rounded-2xl font-semibold text-sm pastel-card hover:border-accent transition">
+                <i class="fa-solid fa-keyboard"></i>
+                <span>Gõ từ vựng</span>
+            </button>
+            <button onclick="switchTab('matching')" data-tab="matching" class="nav-tab flex items-center justify-center gap-2 py-3 px-4 rounded-2xl font-semibold text-sm pastel-card hover:border-accent transition">
+                <i class="fa-solid fa-puzzle-piece"></i>
+                <span>Ghép thẻ</span>
+            </button>
+            <button onclick="switchTab('exam')" data-tab="exam" class="nav-tab flex items-center justify-center gap-2 py-3 px-4 rounded-2xl font-semibold text-sm pastel-card hover:border-accent transition">
+                <i class="fa-solid fa-stopwatch"></i>
+                <span>Kiểm tra tổng hợp</span>
+            </button>
+            <button onclick="switchTab('manage')" data-tab="manage" class="nav-tab flex items-center justify-center gap-2 py-3 px-4 rounded-2xl font-semibold text-sm pastel-card hover:border-accent transition">
+                <i class="fa-solid fa-folder-plus"></i>
+                <span>Quản lý từ</span>
+            </button>
+        </nav>
+
+        <!-- Bộ Lọc Chủ Đề / Buổi Học & Tìm Kiếm Nhanh -->
+        <section id="filterBar" class="pastel-card rounded-3xl p-4 sm:p-5 space-y-3.5">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                <div class="flex items-center gap-2 text-sm font-bold text-accent">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>Bộ bài học (Buổi 14 – Buổi 23):</span>
+                    <span id="filteredCountBadge" class="px-2.5 py-0.5 rounded-full text-xs bg-accent-soft text-accent font-extrabold">251 từ</span>
+                </div>
+                
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <!-- Lọc trạng thái thuộc / yêu thích -->
+                    <select id="statusFilter" onchange="applyFilters()" class="px-3.5 py-2 rounded-xl pastel-soft text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[var(--accent)]">
+                        <option value="all">Tất cả trạng thái</option>
+                        <option value="unmastered">Chưa thuộc (Cần ôn)</option>
+                        <option value="mastered">Đã thuộc (Mastered)</option>
+                        <option value="starred">Từ yêu thích (★)</option>
+                    </select>
+
+                    <!-- Ô tìm kiếm nhanh -->
+                    <div class="relative flex-1 sm:w-64">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-xs opacity-50"></i>
+                        <input type="text" id="searchInput" oninput="applyFilters()" placeholder="Tìm từ tiếng Anh hoặc nghĩa..." class="w-full pl-9 pr-8 py-2 rounded-xl pastel-soft text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent)]">
+                        <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs opacity-60 hover:opacity-100">
+                            <i class="fa-solid fa-circle-xmark"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Danh sách nút chọn Buổi học (Pills) -->
+            <div id="topicPillsContainer" class="flex items-center gap-2 overflow-x-auto pb-1 pt-1">
+                <!-- Render tự động bằng JS -->
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- CHẾ ĐỘ 1: HỌC FLASHCARD 3D                                -->
+        <!-- ========================================================= -->
+        <section id="view-flashcard" class="tab-view space-y-5">
+            <div class="max-w-2xl mx-auto space-y-5">
+                <!-- Thanh điều khiển trên thẻ -->
+                <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+                    <div class="flex items-center gap-2">
+                        <span id="fcCounter" class="px-3.5 py-1.5 rounded-xl pastel-card text-sm font-bold text-accent">
+                            Thẻ 1 / 251
+                        </span>
+                        <span id="fcStatusBadge" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300">
+                            Cần ôn
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="shuffleFlashcards()" title="Xáo trộn ngẫu nhiên" class="px-3.5 py-2 rounded-xl pastel-card hover:border-accent text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
+                            <i class="fa-solid fa-shuffle text-accent"></i>
+                            <span>Xáo trộn</span>
+                        </button>
+                        <button id="autoPlayBtn" onclick="toggleAutoPlay()" title="Tự động lật & chuyển thẻ" class="px-3.5 py-2 rounded-xl pastel-card hover:border-accent text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
+                            <i id="autoPlayIcon" class="fa-solid fa-play text-accent"></i>
+                            <span id="autoPlayText">Tự động phát</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Thanh tiến độ bộ thẻ hiện tại -->
+                <div class="w-full h-2 rounded-full bg-[var(--bg-pill)] overflow-hidden">
+                    <div id="fcDeckProgress" class="h-full btn-accent transition-all duration-300" style="width: 1%"></div>
+                </div>
+
+                <!-- Khung Thẻ Flashcard 3D -->
+                <div id="flashcardStage" class="perspective-1000 w-full h-80 sm:h-96 select-none">
+                    <div id="flashcardInner" onclick="flipFlashcard()" class="flashcard-inner">
+                        <!-- MẶT TRƯỚC -->
+                        <div class="flashcard-face pastel-card border-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <span id="fcTopicFront" class="px-3 py-1 rounded-full text-xs font-bold pastel-soft text-accent">
+                                    Buổi 23 - Part 3
+                                </span>
+                                <div class="flex items-center gap-2">
+                                    <button type="button" id="fcStarBtnFront" onclick="event.stopPropagation(); toggleStarCurrent()" title="Yêu thích (Phím S)" class="w-10 h-10 rounded-2xl pastel-soft hover:scale-105 text-amber-500 flex items-center justify-center text-base transition">
+                                        <i class="fa-regular fa-star"></i>
+                                    </button>
+                                    <button type="button" onclick="event.stopPropagation(); speakCurrentWord()" title="Nghe phát âm" class="w-11 h-11 rounded-2xl bg-accent-soft hover:opacity-85 text-accent flex items-center justify-center text-lg shadow-sm transition active:scale-95">
+                                        <i class="fa-solid fa-volume-high"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="text-center my-auto px-2 space-y-3">
+                                <span id="fcPosFront" class="inline-block px-3.5 py-1 rounded-full text-xs font-bold tracking-wider bg-accent-soft text-accent">
+                                    n.
+                                </span>
+                                <h2 id="fcEnglishWord" class="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl tracking-tight leading-tight break-words">
+                                    Conference
+                                </h2>
+                            </div>
+
+                            <div class="flex items-center justify-between text-[11px] opacity-65">
+                                <span><i class="fa-regular fa-hand-pointer mr-1"></i>Chạm thẻ / Space để lật</span>
+                                <span class="hidden sm:inline">←/→ chuyển • S yêu thích • M đã thuộc</span>
+                            </div>
+                        </div>
+
+                        <!-- MẶT SAU -->
+                        <div class="flashcard-face flashcard-back border-2 border-accent shadow-xl">
+                            <div class="flex items-center justify-between gap-2">
+                                <span id="fcTopicBack" class="px-3 py-1 rounded-full text-xs font-bold pastel-card text-accent">
+                                    Buổi 23 - Part 3
+                                </span>
+                                <div class="flex items-center gap-2">
+                                    <button type="button" id="fcStarBtnBack" onclick="event.stopPropagation(); toggleStarCurrent()" class="w-10 h-10 rounded-xl pastel-card text-amber-500 flex items-center justify-center transition">
+                                        <i class="fa-regular fa-star"></i>
+                                    </button>
+                                    <button type="button" onclick="event.stopPropagation(); speakCurrentWord()" class="w-10 h-10 rounded-xl pastel-card text-accent flex items-center justify-center transition hover:scale-105">
+                                        <i class="fa-solid fa-volume-high"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="text-center my-auto px-3 space-y-3">
+                                <p id="fcEnglishSub" class="text-sm sm:text-base font-semibold opacity-75">
+                                    Conference <span class="italic">(n.)</span>
+                                </p>
+                                <h3 id="fcVietnameseMeaning" class="font-display font-extrabold text-2xl sm:text-3xl md:text-4xl text-accent leading-snug">
+                                    Hội nghị
+                                </h3>
+                                <p id="fcNoteDisplay" class="text-xs italic opacity-75 max-w-md mx-auto"></p>
+                            </div>
+
+                            <div class="text-center text-xs opacity-65">
+                                <span>Nhấn vào thẻ để quay lại mặt trước</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Các Nút Điều Khiển & Đánh Dấu Đã Thuộc -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+                    <button onclick="prevFlashcard()" class="py-3.5 px-4 rounded-2xl pastel-card hover:border-accent font-bold text-sm flex items-center justify-center gap-2 transition active:scale-95">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Thẻ trước</span>
+                    </button>
+
+                    <button onclick="markCurrentWord(false)" class="py-3.5 px-4 rounded-2xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 border border-amber-500/30 font-bold text-sm flex items-center justify-center gap-2 transition active:scale-95">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        <span>Cần ôn lại</span>
+                    </button>
+
+                    <button onclick="markCurrentWord(true)" class="py-3.5 px-4 rounded-2xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 font-bold text-sm flex items-center justify-center gap-2 transition active:scale-95">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Đã thuộc (M)</span>
+                    </button>
+
+                    <button onclick="nextFlashcard()" class="py-3.5 px-4 rounded-2xl btn-accent font-bold text-sm flex items-center justify-center gap-2 transition active:scale-95">
+                        <span>Thẻ tiếp</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- CHẾ ĐỘ 2: TRẮC NGHIỆM (MULTIPLE CHOICE QUIZ)              -->
+        <!-- ========================================================= -->
+        <section id="view-quiz" class="tab-view hidden">
+            <div class="max-w-2xl mx-auto pastel-card rounded-3xl p-6 sm:p-8 space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-color)] pb-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-accent">Luyện phản xạ trắc nghiệm</span>
+                        <h2 class="font-display font-bold text-xl mt-0.5">Chọn đáp án đúng nhất</h2>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select id="quizDirection" onchange="initQuizQuestion()" class="px-3 py-2 rounded-xl pastel-soft text-xs font-bold">
+                            <option value="en-vi">Anh → Việt</option>
+                            <option value="vi-en">Việt → Anh</option>
+                        </select>
+                        <select id="quizTimerMode" onchange="initQuizQuestion()" class="px-3 py-2 rounded-xl pastel-soft text-xs font-bold">
+                            <option value="untimed">Không giới hạn giờ</option>
+                            <option value="timed">Bấm giờ (15s/câu)</option>
+                        </select>
+                        <div class="px-3.5 py-2 rounded-xl pastel-soft text-xs sm:text-sm font-bold">
+                            Điểm: <span id="quizScore" class="text-accent">0</span>/<span id="quizTotal">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thanh đếm ngược nếu chọn chế độ bấm giờ -->
+                <div id="quizTimerBarWrap" class="hidden w-full h-2 rounded-full bg-[var(--bg-pill)] overflow-hidden">
+                    <div id="quizTimerBar" class="h-full btn-accent transition-all duration-1000" style="width: 100%"></div>
+                </div>
+
+                <!-- Câu hỏi trắc nghiệm -->
+                <div class="text-center py-3 space-y-3">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full pastel-soft text-xs font-semibold">
+                        <span id="quizTopicBadge">Buổi 23 - Part 3</span>
+                        <span>•</span>
+                        <span id="quizPosBadge" class="text-accent font-bold">n.</span>
+                    </div>
+                    <div class="flex items-center justify-center gap-3">
+                        <h3 id="quizQuestionText" class="font-display font-extrabold text-2xl sm:text-3xl">
+                            Conference
+                        </h3>
+                        <button id="quizSpeakBtn" onclick="speakQuizWord()" class="w-10 h-10 rounded-xl pastel-soft hover:opacity-80 text-accent flex items-center justify-center transition">
+                            <i class="fa-solid fa-volume-high"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 4 Đáp án -->
+                <div id="quizOptionsGrid" class="grid grid-cols-1 gap-3">
+                    <!-- Render JS -->
+                </div>
+
+                <!-- Phản hồi & Nút tiếp theo -->
+                <div id="quizFeedbackBox" class="hidden rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <div id="quizFeedbackText" class="text-sm font-semibold"></div>
+                    <button onclick="initQuizQuestion()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl btn-accent font-bold text-sm transition">
+                        Câu tiếp theo <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+
+                <!-- Báo cáo kết quả phiên trắc nghiệm & xem lại câu sai -->
+                <div id="quizWrongReviewWrap" class="hidden border-t border-[var(--border-color)] pt-4 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-display font-bold text-sm text-rose-600 dark:text-rose-400">
+                            <i class="fa-solid fa-circle-exclamation mr-1"></i>Các từ trả lời sai trong phiên này (<span id="quizWrongCount">0</span>)
+                        </h4>
+                        <button onclick="clearQuizHistory()" class="text-xs opacity-70 hover:opacity-100 underline">Đặt lại phiên</button>
+                    </div>
+                    <div id="quizWrongList" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-44 overflow-y-auto"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- CHẾ ĐỘ 3: GÕ TỪ VỰNG (TYPING / SPELLING PRACTICE)         -->
+        <!-- ========================================================= -->
+        <section id="view-typing" class="tab-view hidden">
+            <div class="max-w-2xl mx-auto pastel-card rounded-3xl p-6 sm:p-8 space-y-6">
+                <div class="flex items-center justify-between border-b border-[var(--border-color)] pb-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-accent">Luyện chính tả & Phản xạ viết</span>
+                        <h2 class="font-display font-bold text-xl mt-0.5">Gõ từ tiếng Anh tương ứng</h2>
+                    </div>
+                    <div class="px-3.5 py-2 rounded-xl pastel-soft text-xs sm:text-sm font-bold">
+                        Chuỗi đúng: <span id="typingStreak" class="text-emerald-600 dark:text-emerald-400">0</span> 🔥
+                    </div>
+                </div>
+
+                <!-- Đề bài tiếng Việt -->
+                <div class="pastel-soft rounded-2xl p-6 text-center space-y-2.5">
+                    <div class="flex items-center justify-center gap-2 text-xs font-bold">
+                        <span id="typingTopic" class="opacity-75">Buổi 23</span>
+                        <span>•</span>
+                        <span id="typingPos" class="px-2.5 py-0.5 rounded-full bg-accent-soft text-accent">n. phrase</span>
+                        <span>•</span>
+                        <span id="typingLengthBadge" class="opacity-75">25 ký tự</span>
+                    </div>
+                    <h3 id="typingMeaning" class="font-display font-extrabold text-2xl sm:text-3xl text-accent">
+                        Các sản phẩm giặt tẩy chuyên dụng
+                    </h3>
+                    <p id="typingHintDisplay" class="font-mono text-sm tracking-widest text-accent pt-1 min-h-[1.5rem]"></p>
+                </div>
+
+                <!-- Form nhập đáp án -->
+                <form id="typingForm" onsubmit="checkTypingAnswer(event)" class="space-y-4">
+                    <div>
+                        <input type="text" id="typingInput" autocomplete="off" spellcheck="false" placeholder="Nhập từ hoặc cụm từ tiếng Anh tại đây..." class="w-full px-5 py-4 rounded-2xl pastel-soft border-2 focus:outline-none focus:border-accent text-center font-display font-bold text-lg sm:text-xl">
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-center gap-3">
+                        <button type="button" onclick="giveTypingHint()" class="px-4 py-3 rounded-xl pastel-soft hover:opacity-85 text-sm font-semibold flex items-center gap-2 transition">
+                            <i class="fa-solid fa-lightbulb text-amber-500"></i>
+                            <span>Gợi ý chữ cái</span>
+                        </button>
+                        <button type="button" onclick="revealTypingAnswer()" class="px-4 py-3 rounded-xl pastel-soft hover:opacity-85 text-sm font-semibold flex items-center gap-2 transition">
+                            <i class="fa-solid fa-eye text-accent"></i>
+                            <span>Xem đáp án</span>
+                        </button>
+                        <button type="submit" id="typingSubmitBtn" class="px-7 py-3 rounded-xl btn-accent font-bold text-sm transition">
+                            Kiểm tra
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Kết quả câu gõ -->
+                <div id="typingResultBox" class="hidden rounded-2xl p-4 text-center space-y-3">
+                    <p id="typingResultMsg" class="font-bold text-base"></p>
+                    <div class="flex items-center justify-center gap-3">
+                        <button type="button" onclick="speakTypingWord()" class="px-4 py-2 rounded-xl pastel-card text-sm font-semibold">
+                            <i class="fa-solid fa-volume-high mr-1 text-accent"></i> Nghe phát âm
+                        </button>
+                        <button type="button" onclick="initTypingQuestion()" class="px-5 py-2 rounded-xl btn-accent text-sm font-bold">
+                            Từ tiếp theo <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- CHẾ ĐỘ 4: GHÉP THẺ NỐI TỪ (MATCHING GAME + COMBO)         -->
+        <!-- ========================================================= -->
+        <section id="view-matching" class="tab-view hidden">
+            <div class="max-w-4xl mx-auto pastel-card rounded-3xl p-6 sm:p-8 space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-color)] pb-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-accent">Trò chơi phản xạ & Combo</span>
+                        <h2 class="font-display font-bold text-xl mt-0.5">Ghép cặp từ Tiếng Anh & Nghĩa Tiếng Việt</h2>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <div class="px-3.5 py-2 rounded-xl pastel-soft font-bold text-xs sm:text-sm flex items-center gap-1.5 text-orange-600 dark:text-orange-300">
+                            <i class="fa-solid fa-fire"></i>
+                            <span>Combo: <span id="matchingCombo">0</span>x</span>
+                        </div>
+                        <div class="px-3.5 py-2 rounded-xl pastel-soft font-mono font-bold text-xs sm:text-sm flex items-center gap-1.5">
+                            <i class="fa-regular fa-clock text-accent"></i>
+                            <span id="matchingTimer">00:00</span>
+                        </div>
+                        <button onclick="initMatchingGame()" class="px-4 py-2 rounded-xl btn-accent font-semibold text-xs sm:text-sm transition">
+                            <i class="fa-solid fa-rotate-right mr-1"></i> Ván mới
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bảng lưới 12 thẻ (6 cặp) -->
+                <div id="matchingGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+                    <!-- Render JS -->
+                </div>
+
+                <!-- Màn hình chúc mừng hoàn thành ván -->
+                <div id="matchingWinBox" class="hidden pastel-soft rounded-2xl p-6 text-center space-y-3 animate-pop">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 flex items-center justify-center text-2xl mx-auto">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <h3 class="font-display font-extrabold text-2xl">Tuyệt vời! Bạn đã ghép xong tất cả!</h3>
+                    <p id="matchingWinSummary" class="text-sm opacity-85">Thời gian hoàn thành: 00:18 • Combo tối đa: 6x</p>
+                    <button onclick="initMatchingGame()" class="px-6 py-2.5 rounded-xl btn-accent font-bold text-sm transition">
+                        Tiếp tục ván mới
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- CHẾ ĐỘ 5: KIỂM TRA TỔNG HỢP (EXAM MODE + IN / TẢI LỖI)    -->
+        <!-- ========================================================= -->
+        <section id="view-exam" class="tab-view hidden">
+            <!-- Màn hình thiết lập bài kiểm tra -->
+            <div id="examSetupPanel" class="max-w-xl mx-auto pastel-card rounded-3xl p-6 sm:p-8 space-y-6">
+                <div class="text-center space-y-2">
+                    <div class="w-14 h-14 rounded-2xl bg-accent-soft text-accent flex items-center justify-center text-2xl mx-auto">
+                        <i class="fa-solid fa-file-signature"></i>
+                    </div>
+                    <h2 class="font-display font-extrabold text-2xl">Bài Kiểm Tra Tổng Hợp TOEIC</h2>
+                    <p class="text-sm opacity-75">Kết hợp Trắc nghiệm & Gõ từ có bấm giờ, chấm điểm Đạt/Chưa đạt và xuất phiếu ôn lỗi sai</p>
+                </div>
+
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider mb-1.5 opacity-75">1. Chọn phạm vi bài học kiểm tra</label>
+                        <select id="examTopicSelect" class="w-full px-4 py-3 rounded-xl pastel-soft font-medium text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent)]">
+                            <!-- Render JS -->
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider mb-1.5 opacity-75">2. Số lượng câu hỏi</label>
+                            <select id="examCountSelect" class="w-full px-4 py-3 rounded-xl pastel-soft font-medium text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent)]">
+                                <option value="10">10 câu (5 phút)</option>
+                                <option value="20" selected>20 câu (10 phút)</option>
+                                <option value="30">30 câu (15 phút)</option>
+                                <option value="50">50 câu (25 phút)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider mb-1.5 opacity-75">3. Hình thức đề thi</label>
+                            <select id="examTypeSelect" class="w-full px-4 py-3 rounded-xl pastel-soft font-medium text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent)]">
+                                <option value="mixed">Kết hợp Trắc nghiệm & Gõ từ</option>
+                                <option value="mc">Chỉ Trắc nghiệm 4 đáp án</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <button onclick="startExam()" class="w-full py-4 rounded-2xl btn-accent font-display font-bold text-base transition">
+                    Bắt đầu làm bài kiểm tra <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                </button>
+            </div>
+
+            <!-- Màn hình đang làm bài kiểm tra -->
+            <div id="examActivePanel" class="hidden max-w-3xl mx-auto space-y-5">
+                <div class="pastel-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 sticky top-20 z-20">
+                    <div class="flex items-center gap-3">
+                        <span class="px-3 py-1.5 rounded-xl btn-accent font-bold text-sm" id="examProgressText">Tổng 20 câu</span>
+                        <span class="text-xs sm:text-sm opacity-75 font-medium" id="examTopicLabel">Tất cả</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="px-3.5 py-1.5 rounded-xl bg-rose-500/15 text-rose-600 dark:text-rose-300 font-mono font-bold text-sm flex items-center gap-1.5">
+                            <i class="fa-solid fa-hourglass-half"></i>
+                            <span id="examCountdown">10:00</span>
+                        </div>
+                        <button onclick="confirmSubmitExam()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow transition">
+                            Nộp bài
+                        </button>
+                    </div>
+                </div>
+
+                <div id="examQuestionsList" class="space-y-4">
+                    <!-- Render câu hỏi bài thi -->
+                </div>
+
+                <div class="flex justify-end pt-2">
+                    <button onclick="confirmSubmitExam()" class="px-8 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold text-base shadow-lg transition">
+                        Hoàn thành & Chấm điểm
+                    </button>
+                </div>
+            </div>
+
+            <!-- Màn hình kết quả kiểm tra -->
+            <div id="examResultPanel" class="hidden max-w-3xl mx-auto space-y-6">
+                <div class="pastel-card rounded-3xl p-6 sm:p-8 text-center space-y-4">
+                    <div id="examScoreCircle" class="w-24 h-24 rounded-full bg-accent-soft border-4 border-accent flex flex-col items-center justify-center mx-auto">
+                        <span id="examFinalScore" class="font-display font-extrabold text-2xl text-accent">85%</span>
+                        <span id="examPassBadge" class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">ĐẠT</span>
+                    </div>
+                    <h2 id="examResultHeadline" class="font-display font-extrabold text-2xl">Chúc mừng bạn đã vượt qua bài kiểm tra!</h2>
+                    <p id="examResultStats" class="text-sm opacity-80">Bạn trả lời đúng 17/20 câu trong thời gian 04:12 (Mức đạt: ≥ 70%).</p>
+                    <div class="flex flex-wrap justify-center gap-2.5 pt-2 no-print">
+                        <button onclick="resetExamToSetup()" class="px-4 py-2.5 rounded-xl pastel-soft hover:opacity-85 font-semibold text-xs sm:text-sm transition">
+                            Làm bài kiểm tra khác
+                        </button>
+                        <button id="markWrongWordsBtn" onclick="markAllWrongAsUnmastered()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-semibold text-xs sm:text-sm shadow transition">
+                            Đưa từ sai vào "Cần ôn"
+                        </button>
+                        <button onclick="downloadMistakeSheet()" class="px-4 py-2.5 rounded-xl pastel-soft hover:border-accent font-semibold text-xs sm:text-sm transition">
+                            <i class="fa-solid fa-download mr-1 text-accent"></i> Tải phiếu ôn từ sai
+                        </button>
+                        <button onclick="window.print()" class="px-4 py-2.5 rounded-xl pastel-soft hover:border-accent font-semibold text-xs sm:text-sm transition">
+                            <i class="fa-solid fa-print mr-1 text-accent"></i> In kết quả
+                        </button>
+                    </div>
+                </div>
+
+                <div class="pastel-card rounded-3xl p-6 space-y-4">
+                    <h3 class="font-display font-bold text-lg flex items-center gap-2">
+                        <i class="fa-solid fa-list-check text-accent"></i>
+                        Chi tiết bài làm & Đáp án
+                    </h3>
+                    <div id="examReviewList" class="space-y-3">
+                        <!-- Render review từng câu -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- CHẾ ĐỘ 6: QUẢN LÝ TỪ VỰNG (NO-CODE VOCABULARY MANAGER)    -->
+        <!-- ========================================================= -->
+        <section id="view-manage" class="tab-view hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- Cột trái: Form Thêm từ mới, Nhập nhanh & Sao lưu JSON/CSV -->
+                <div class="lg:col-span-5 space-y-6">
+                    <!-- Form thêm 1 từ -->
+                    <div class="pastel-card rounded-3xl p-6 space-y-4">
+                        <h2 class="font-display font-bold text-lg flex items-center gap-2">
+                            <i class="fa-solid fa-plus-circle text-accent"></i>
+                            Thêm từ vựng mới (Không cần code)
+                        </h2>
+                        <form id="addWordForm" onsubmit="handleAddWord(event)" class="space-y-3.5">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider mb-1 opacity-75">Từ / Cụm từ tiếng Anh *</label>
+                                <input type="text" id="newEn" required placeholder="VD: Negotiate a contract" class="w-full px-4 py-2.5 rounded-xl pastel-soft text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent)]">
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-bold uppercase tracking-wider mb-1 opacity-75">Từ loại *</label>
+                                    <select id="newPos" class="w-full px-3.5 py-2.5 rounded-xl pastel-soft text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent)]">
+                                        <option value="n.">n. (Danh từ)</option>
+                                        <option value="v.">v. (Động từ)</option>
+                                        <option value="adj.">adj. (Tính từ)</option>
+                                        <option value="adv.">adv. (Trạng từ)</option>
+                                        <option value="n. phrase">n. phrase (Cụm danh từ)</option>
+                                        <option value="v. phrase" selected>v. phrase (Cụm động từ)</option>
+                                        <option value="adj. phrase">adj. phrase (Cụm tính từ)</option>
+                                        <option value="adv. phrase">adv. phrase (Cụm trạng từ)</option>
+                                        <option value="prep. phrase">prep. phrase (Cụm giới từ)</option>
+                                        <option value="phrase">phrase (Cụm từ)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold uppercase tracking-wider mb-1 opacity-75">Buổi học / Chủ đề *</label>
+                                    <input type="text" id="newTopic" list="topicSuggestions" value="Từ vựng mở rộng" required class="w-full px-3.5 py-2.5 rounded-xl pastel-soft text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent)]">
+                                    <datalist id="topicSuggestions"></datalist>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider mb-1 opacity-75">Nghĩa tiếng Việt *</label>
+                                <input type="text" id="newVi" required placeholder="VD: Đàm phán hợp đồng" class="w-full px-4 py-2.5 rounded-xl pastel-soft text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent)]">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider mb-1 opacity-75">Ghi chú / Ngữ cảnh (Tùy chọn)</label>
+                                <input type="text" id="newNote" placeholder="VD: Hay xuất hiện trong Part 7 email thương mại" class="w-full px-4 py-2 rounded-xl pastel-soft text-xs focus:outline-none focus:ring-2 focus:ring-[var(--accent)]">
+                            </div>
+                            <button type="submit" class="w-full py-3 rounded-xl btn-accent font-bold text-sm transition">
+                                <i class="fa-solid fa-plus mr-1"></i> Thêm vào kho từ vựng
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Thêm hàng loạt nhanh (Bulk Paste) -->
+                    <div class="pastel-card rounded-3xl p-6 space-y-3.5">
+                        <h3 class="font-display font-bold text-base flex items-center gap-2">
+                            <i class="fa-solid fa-bolt text-amber-500"></i>
+                            Dán nhanh danh sách nhiều từ
+                        </h3>
+                        <p class="text-xs opacity-75 leading-relaxed">
+                            Mỗi dòng nhập 1 từ theo định dạng <code class="px-1.5 py-0.5 rounded pastel-soft font-mono">từ tiếng Anh : nghĩa tiếng Việt</code> hoặc <code class="px-1.5 py-0.5 rounded pastel-soft font-mono">từ | từ loại | nghĩa</code>:
+                        </p>
+                        <input type="text" id="bulkTopicInput" value="Buổi 24 - Tự thêm" placeholder="Tên buổi học / chủ đề..." class="w-full px-3.5 py-2 rounded-xl pastel-soft text-xs font-medium">
+                        <textarea id="bulkTextarea" rows="4" placeholder="Accommodate : Đáp ứng, cung cấp chỗ ở&#10;Make an inquiry | v. phrase | Đặt câu hỏi, yêu cầu thông tin" class="w-full p-3.5 rounded-xl pastel-soft text-xs font-mono focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"></textarea>
+                        <button onclick="handleBulkImport()" class="w-full py-2.5 rounded-xl pastel-soft hover:border-accent font-bold text-xs sm:text-sm text-accent transition">
+                            Nạp danh sách từ trên
+                        </button>
+                    </div>
+
+                    <!-- Sao lưu & Khôi phục JSON / CSV -->
+                    <div class="pastel-card rounded-3xl p-6 space-y-3">
+                        <h3 class="font-display font-bold text-base flex items-center gap-2">
+                            <i class="fa-solid fa-database text-accent"></i>
+                            Sao lưu & Khôi phục dữ liệu
+                        </h3>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button onclick="exportVocabularyJSON()" class="py-2.5 px-2 rounded-xl pastel-soft hover:border-accent text-xs font-bold flex items-center justify-center gap-1 transition">
+                                <i class="fa-solid fa-file-code text-accent"></i> Xuất JSON
+                            </button>
+                            <button onclick="exportVocabularyCSV()" class="py-2.5 px-2 rounded-xl pastel-soft hover:border-accent text-xs font-bold flex items-center justify-center gap-1 transition">
+                                <i class="fa-solid fa-file-csv text-emerald-600"></i> Xuất CSV
+                            </button>
+                            <label class="py-2.5 px-2 rounded-xl pastel-soft hover:border-accent text-xs font-bold flex items-center justify-center gap-1 cursor-pointer transition">
+                                <i class="fa-solid fa-upload text-accent"></i> Nhập JSON
+                                <input type="file" accept=".json" onchange="importVocabularyJSON(event)" class="hidden">
+                            </label>
+                        </div>
+                        <button onclick="confirmResetDefault()" class="w-full py-2.5 px-3 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-300 text-xs font-bold transition">
+                            <i class="fa-solid fa-arrow-rotate-left mr-1"></i> Khôi phục nguyên bản 251 từ TOEIC gốc
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Bảng Thư Viện Từ Vựng -->
+                <div class="lg:col-span-7 pastel-card rounded-3xl p-6 flex flex-col space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h2 class="font-display font-bold text-lg">
+                            Thư viện từ vựng (<span id="manageListCount">251</span> từ)
+                        </h2>
+                        <span class="text-xs opacity-70">Tự động lưu vào trình duyệt (localStorage)</span>
+                    </div>
+
+                    <div id="manageWordList" class="space-y-2.5 max-h-[820px] overflow-y-auto pr-1">
+                        <!-- Render JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-[var(--border-color)] py-5 px-4 text-center text-xs opacity-75 mt-10">
+        <p>TOEIC Pastel Studio — Thiết kế dành riêng cho Mệnh Hỏa (2008) • Hỗ trợ phát âm US/UK & Lưu trữ tự động</p>
+    </footer>
+
+    <script>
+        // =========================================================================
+        // 1. DỮ LIỆU KHỞI TẠO ĐẦY ĐỦ 251 TỪ VỰNG TỪ FILE 'Từ vựng TOEIC.pdf'
+        // =========================================================================
+        const DEFAULT_VOCABULARY = [
+            // --- Buổi 23 - Part 3 (1 - 30) ---
+            { id: 1, en: "Conference", pos: "n.", vi: "Hội nghị", topic: "Buổi 23 - Part 3", note: "Part 3: Hội họp & sự kiện", mastered: false, starred: false },
+            { id: 2, en: "Material", pos: "n.", vi: "Chất liệu", topic: "Buổi 23 - Part 3", note: "", mastered: false, starred: false },
+            { id: 3, en: "Special cleaning products", pos: "n. phrase", vi: "Các sản phẩm giặt tẩy chuyên dụng", topic: "Buổi 23 - Part 3", note: "", mastered: false, starred: false },
+            { id: 4, en: "Damage the fabric", pos: "v. phrase", vi: "Làm hỏng vải", topic: "Buổi 23 - Part 3", note: "", mastered: false, starred: false },
+            { id: 5, en: "Expedite a service", pos: "v. phrase", vi: "Đẩy nhanh dịch vụ", topic: "Buổi 23 - Part 3", note: "Đồng nghĩa: Rush a service", mastered: false, starred: false },
+            { id: 6, en: "Rush a service", pos: "v. phrase", vi: "Đẩy nhanh dịch vụ", topic: "Buổi 23 - Part 3", note: "Đồng nghĩa: Expedite a service", mastered: false, starred: false },
+            { id: 7, en: "Clinic", pos: "n.", vi: "Phòng khám", topic: "Buổi 23 - Part 3", note: "", mastered: false, starred: false },
+            { id: 8, en: "Present at the patient care workshop", pos: "v. phrase", vi: "Thuyết trình tại hội thảo về chăm sóc bệnh nhân", topic: "Buổi 23 - Part 3", note: "", mastered: false, starred: false },
+            { id: 9, en: "Realize", pos: "v.", vi: "Nhận ra", topic: "Buổi 23 - Part 3", note: "", mastered: false, starred: false },
+            { id: 10, en: "Give someone a ride", pos: "v. phrase", vi: "Chở ai đó", topic: "Buổi 23 - Part 3", note: "", mastered: false, starred: false },
+            { id: 11, en: "Letter of recommendation", pos: "n. phrase", vi: "Thư tiến cử", topic: "Buổi 23 - Part 3", note: "", mastered: false, starred: false },
+            { id: 12, en: "Prescription", pos: "n.", vi: "Đơn thuốc", topic: "Buổi 23 - Part 3", note: "", mastered: false, starred: false },
+            { id: 13, en: "Postpone", pos: "v.", vi: "Trì hoãn, hoãn lại", topic: "Buổi 23 - Part 3", note: "Đồng nghĩa: Delay / Put off", mastered: false, starred: false },
+            { id: 14, en: "Reserve a table", pos: "v. phrase", vi: "Đặt bàn (nhà hàng)", topic: "Buổi 23 - Part 3", note: "", mastered: false, starred: false },
+            { id: 15, en: "Time reporting system", pos: "n. phrase", vi: "Hệ thống chấm công", topic: "Buổi 23 - Part 3", note: "", mastered: false, starred: false },
+            { id: 16, en: "Documentation", pos: "n.", vi: "Tài liệu, hồ sơ, giấy tờ", topic: "Buổi 23 - Part 3", note: "", mastered: false, starred: false },
+            { id: 17, en: "What do you mean?", pos: "phrase", vi: "Ý bạn là gì?", topic: "Buổi 23 - Part 3", note: "", mastered: false, starred: false },
+            { id: 18, en: "A guide", pos: "n.", vi: "Người hướng dẫn / tài liệu hướng dẫn", topic: "Buổi 23 - Part 3", note: "", mastered: false, starred: false },
+            { id: 19, en: "In the meantime", pos: "adv. phrase", vi: "Trong thời gian đó", topic: "Buổi 23 - Part 3", note: "", mastered: false, starred: false },
+            { id: 20, en: "Necessary", pos: "adj.", vi: "Cần thiết, thiết yếu", topic: "Buổi 23 - Part 3", note: "", mastered: false, starred: false },
+            { id: 21, en: "Author a manual", pos: "v. phrase", vi: "Viết tài liệu hướng dẫn sử dụng", topic: "Buổi 23 - Part 3", note: "Author (v): biên soạn, viết sách", mastered: false, starred: false },
+            { id: 22, en: "A carpet installer", pos: "n. phrase", vi: "Thợ lắp đặt thảm", topic: "Buổi 23 - Part 3", note: "", mastered: false, starred: false },
+            { id: 23, en: "Interior designers", pos: "n. phrase", vi: "Nhà thiết kế nội thất", topic: "Buổi 23 - Part 3", note: "", mastered: false, starred: false },
+            { id: 24, en: "Cleaning staff", pos: "n. phrase", vi: "Nhân viên vệ sinh", topic: "Buổi 23 - Part 3", note: "", mastered: false, starred: false },
+            { id: 25, en: "Office receptionists", pos: "n. phrase", vi: "Nhân viên lễ tân văn phòng", topic: "Buổi 23 - Part 3", note: "", mastered: false, starred: false },
+            { id: 26, en: "Vacuum the carpet", pos: "v. phrase", vi: "Hút bụi thảm", topic: "Buổi 23 - Part 3", note: "", mastered: false, starred: false },
+            { id: 27, en: "Stains", pos: "n.", vi: "Các vết bẩn", topic: "Buổi 23 - Part 3", note: "", mastered: false, starred: false },
+            { id: 28, en: "Shampoo (the carpet)", pos: "v.", vi: "Giặt thảm bằng dung dịch làm sạch chuyên dụng", topic: "Buổi 23 - Part 3", note: "", mastered: false, starred: false },
+            { id: 29, en: "Steam cleaning machine", pos: "n. phrase", vi: "Máy làm sạch bằng hơi nước", topic: "Buổi 23 - Part 3", note: "", mastered: false, starred: false },
+            { id: 30, en: "Take a break", pos: "v. phrase", vi: "Nghỉ giải lao, nghỉ ngơi một lát", topic: "Buổi 23 - Part 3", note: "", mastered: false, starred: false },
+
+            // --- Buổi 22 - Part 6 (31 - 63) ---
+            { id: 31, en: "Be equipped with", pos: "v. phrase", vi: "Được trang bị", topic: "Buổi 22 - Part 6", note: "", mastered: false, starred: false },
+            { id: 32, en: "Child protection function", pos: "n. phrase", vi: "Chức năng bảo vệ trẻ em", topic: "Buổi 22 - Part 6", note: "", mastered: false, starred: false },
+            { id: 33, en: "Prevent unintentional running", pos: "v. phrase", vi: "Ngăn máy hoạt động ngoài ý muốn", topic: "Buổi 22 - Part 6", note: "", mastered: false, starred: false },
+            { id: 34, en: "Press the Start button", pos: "v. phrase", vi: "Nhấn nút khởi động", topic: "Buổi 22 - Part 6", note: "", mastered: false, starred: false },
+            { id: 35, en: "Otherwise", pos: "adv./conj.", vi: "Nếu không thì", topic: "Buổi 22 - Part 6", note: "", mastered: false, starred: false },
+            { id: 36, en: "Signal display", pos: "n. phrase", vi: "Màn hình hiển thị tín hiệu", topic: "Buổi 22 - Part 6", note: "", mastered: false, starred: false },
+            { id: 37, en: "Control panel", pos: "n. phrase", vi: "Bảng điều khiển", topic: "Buổi 22 - Part 6", note: "", mastered: false, starred: false },
+            { id: 38, en: "Appliance door", pos: "n. phrase", vi: "Cửa thiết bị", topic: "Buổi 22 - Part 6", note: "", mastered: false, starred: false },
+            { id: 39, en: "Avoid injury", pos: "v. phrase", vi: "Tránh bị thương", topic: "Buổi 22 - Part 6", note: "", mastered: false, starred: false },
+            { id: 40, en: "Wash cycle", pos: "n. phrase", vi: "Chu trình rửa", topic: "Buổi 22 - Part 6", note: "", mastered: false, starred: false },
+            { id: 41, en: "Be suspended", pos: "v. phrase", vi: "Bị tạm ngưng", topic: "Buổi 22 - Part 6", note: "", mastered: false, starred: false },
+            { id: 42, en: "Emit steam", pos: "v. phrase", vi: "Tỏa ra hơi nước", topic: "Buổi 22 - Part 6", note: "", mastered: false, starred: false },
+            { id: 43, en: "Inform", pos: "v.", vi: "Thông báo", topic: "Buổi 22 - Part 6", note: "", mastered: false, starred: false },
+            { id: 44, en: "Assistant", pos: "n.", vi: "Trợ lý", topic: "Buổi 22 - Part 6", note: "", mastered: false, starred: false },
+            { id: 45, en: "User interface", pos: "n. phrase", vi: "Giao diện người dùng", topic: "Buổi 22 - Part 6", note: "", mastered: false, starred: false },
+            { id: 46, en: "Valuable", pos: "adj.", vi: "Quý giá", topic: "Buổi 22 - Part 6", note: "", mastered: false, starred: false },
+            { id: 47, en: "Remarkable", pos: "adj.", vi: "Đáng chú ý", topic: "Buổi 22 - Part 6", note: "", mastered: false, starred: false },
+            { id: 48, en: "Attention to detail", pos: "n. phrase", vi: "Sự chú trọng đến chi tiết", topic: "Buổi 22 - Part 6", note: "", mastered: false, starred: false },
+            { id: 49, en: "Quality", pos: "n.", vi: "Phẩm chất, chất lượng", topic: "Buổi 22 - Part 6", note: "", mastered: false, starred: false },
+            { id: 50, en: "Hidden", pos: "adj.", vi: "Ẩn giấu", topic: "Buổi 22 - Part 6", note: "", mastered: false, starred: false },
+            { id: 51, en: "Promote", pos: "v.", vi: "Thăng chức; thúc đẩy", topic: "Buổi 22 - Part 6", note: "", mastered: false, starred: false },
+            { id: 52, en: "Position", pos: "n.", vi: "Vị trí, chức vụ", topic: "Buổi 22 - Part 6", note: "", mastered: false, starred: false },
+            { id: 53, en: "Participation", pos: "n.", vi: "Sự tham gia", topic: "Buổi 22 - Part 6", note: "", mastered: false, starred: false },
+            { id: 54, en: "Monitor", pos: "v.", vi: "Giám sát; màn hình", topic: "Buổi 22 - Part 6", note: "", mastered: false, starred: false },
+            { id: 55, en: "Loyal", pos: "adj.", vi: "Trung thành", topic: "Buổi 22 - Part 6", note: "", mastered: false, starred: false },
+            { id: 56, en: "Value", pos: "v.", vi: "Coi trọng, đánh giá cao; giá trị", topic: "Buổi 22 - Part 6", note: "", mastered: false, starred: false },
+            { id: 57, en: "Disruption", pos: "n.", vi: "Sự gián đoạn, xáo trộn", topic: "Buổi 22 - Part 6", note: "", mastered: false, starred: false },
+            { id: 58, en: "Routine", pos: "n.", vi: "Lịch trình thường nhật, thói quen", topic: "Buổi 22 - Part 6", note: "", mastered: false, starred: false },
+            { id: 59, en: "Raise", pos: "n.", vi: "Sự tăng lương; nâng lên", topic: "Buổi 22 - Part 6", note: "", mastered: false, starred: false },
+            { id: 60, en: "Supervisor", pos: "n.", vi: "Người giám sát", topic: "Buổi 22 - Part 6", note: "", mastered: false, starred: false },
+            { id: 61, en: "Approve", pos: "v.", vi: "Phê duyệt, chấp thuận", topic: "Buổi 22 - Part 6", note: "", mastered: false, starred: false },
+            { id: 62, en: "Board of managers", pos: "n. phrase", vi: "Ban giám đốc", topic: "Buổi 22 - Part 6", note: "", mastered: false, starred: false },
+            { id: 63, en: "Efficiency", pos: "n.", vi: "Hiệu suất, sự hiệu quả", topic: "Buổi 22 - Part 6", note: "", mastered: false, starred: false },
+
+            // --- Buổi 20 - Part 5 (64 - 92) ---
+            { id: 64, en: "Schedule an appointment", pos: "v. phrase", vi: "Sắp xếp lịch hẹn", topic: "Buổi 20 - Part 5", note: "", mastered: false, starred: false },
+            { id: 65, en: "Make a reservation", pos: "v. phrase", vi: "Đặt chỗ", topic: "Buổi 20 - Part 5", note: "", mastered: false, starred: false },
+            { id: 66, en: "Via phone or email", pos: "prep. phrase", vi: "Qua điện thoại hoặc email", topic: "Buổi 20 - Part 5", note: "", mastered: false, starred: false },
+            { id: 67, en: "Be promoted to a position", pos: "v. phrase", vi: "Được thăng chức lên vị trí", topic: "Buổi 20 - Part 5", note: "", mastered: false, starred: false },
+            { id: 68, en: "Newly created position", pos: "n. phrase", vi: "Vị trí mới được tạo ra", topic: "Buổi 20 - Part 5", note: "", mastered: false, starred: false },
+            { id: 69, en: "Effective November 14", pos: "adj. phrase", vi: "Có hiệu lực từ ngày 14 tháng 11", topic: "Buổi 20 - Part 5", note: "", mastered: false, starred: false },
+            { id: 70, en: "Customer service department", pos: "n. phrase", vi: "Bộ phận dịch vụ khách hàng", topic: "Buổi 20 - Part 5", note: "", mastered: false, starred: false },
+            { id: 71, en: "Work closely with", pos: "v. phrase", vi: "Làm việc chặt chẽ với", topic: "Buổi 20 - Part 5", note: "", mastered: false, starred: false },
+            { id: 72, en: "General manager", pos: "n. phrase", vi: "Tổng giám đốc", topic: "Buổi 20 - Part 5", note: "", mastered: false, starred: false },
+            { id: 73, en: "Monitor employee performance", pos: "v. phrase", vi: "Theo dõi hiệu suất làm việc của nhân viên", topic: "Buổi 20 - Part 5", note: "", mastered: false, starred: false },
+            { id: 74, en: "Conduct a survey", pos: "v. phrase", vi: "Tiến hành khảo sát", topic: "Buổi 20 - Part 5", note: "", mastered: false, starred: false },
+            { id: 75, en: "Consumer demand", pos: "n. phrase", vi: "Nhu cầu của người tiêu dùng", topic: "Buổi 20 - Part 5", note: "", mastered: false, starred: false },
+            { id: 76, en: "Be likely to purchase", pos: "adj. phrase", vi: "Có khả năng mua hàng", topic: "Buổi 20 - Part 5", note: "", mastered: false, starred: false },
+            { id: 77, en: "Eco-friendly products", pos: "n. phrase", vi: "Sản phẩm thân thiện với môi trường", topic: "Buổi 20 - Part 5", note: "", mastered: false, starred: false },
+            { id: 78, en: "Be on the rise", pos: "v. phrase", vi: "Đang có xu hướng gia tăng", topic: "Buổi 20 - Part 5", note: "", mastered: false, starred: false },
+            { id: 79, en: "Due to its convenience", pos: "prep. phrase", vi: "Do sự tiện lợi của nó", topic: "Buổi 20 - Part 5", note: "", mastered: false, starred: false },
+            { id: 80, en: "Nutritional quality", pos: "n. phrase", vi: "Chất lượng dinh dưỡng", topic: "Buổi 20 - Part 5", note: "", mastered: false, starred: false },
+            { id: 81, en: "File a report", pos: "v. phrase", vi: "Nộp báo cáo", topic: "Buổi 20 - Part 5", note: "Đồng nghĩa: Submit a report", mastered: false, starred: false },
+            { id: 82, en: "Submit a report", pos: "v. phrase", vi: "Gửi báo cáo", topic: "Buổi 20 - Part 5", note: "", mastered: false, starred: false },
+            { id: 83, en: "During the course of a project", pos: "prep. phrase", vi: "Trong suốt quá trình thực hiện dự án", topic: "Buổi 20 - Part 5", note: "", mastered: false, starred: false },
+            { id: 84, en: "Be responsible for", pos: "adj. phrase", vi: "Chịu trách nhiệm cho...", topic: "Buổi 20 - Part 5", note: "", mastered: false, starred: false },
+            { id: 85, en: "The selection of potential sites", pos: "n. phrase", vi: "Việc lựa chọn các địa điểm tiềm năng", topic: "Buổi 20 - Part 5", note: "", mastered: false, starred: false },
+            { id: 86, en: "Conduct an appraisal", pos: "v. phrase", vi: "Tiến hành thẩm định", topic: "Buổi 20 - Part 5", note: "", mastered: false, starred: false },
+            { id: 87, en: "Building sites", pos: "n. phrase", vi: "Các địa điểm xây dựng", topic: "Buổi 20 - Part 5", note: "", mastered: false, starred: false },
+            { id: 88, en: "Subway closures", pos: "n. phrase", vi: "Việc đóng cửa các tuyến tàu điện ngầm", topic: "Buổi 20 - Part 5", note: "", mastered: false, starred: false },
+            { id: 89, en: "Replacement work", pos: "n. phrase", vi: "Công việc thay thế", topic: "Buổi 20 - Part 5", note: "", mastered: false, starred: false },
+            { id: 90, en: "Shuttle bus service", pos: "n. phrase", vi: "Dịch vụ xe buýt trung chuyển", topic: "Buổi 20 - Part 5", note: "", mastered: false, starred: false },
+            { id: 91, en: "Be available for commuters", pos: "adj. phrase", vi: "Có sẵn phục vụ người đi lại", topic: "Buổi 20 - Part 5", note: "", mastered: false, starred: false },
+            { id: 92, en: "Dine at a restaurant", pos: "v. phrase", vi: "Ăn uống tại nhà hàng", topic: "Buổi 20 - Part 5", note: "", mastered: false, starred: false },
+
+            // --- Buổi 19 - Part 4 (93 - 123) ---
+            { id: 93, en: "Dinnerware", pos: "n.", vi: "Bộ đồ ăn (bát, đĩa, chén...)", topic: "Buổi 19 - Part 4", note: "", mastered: false, starred: false },
+            { id: 94, en: "Place an order", pos: "v. phrase", vi: "Đặt hàng", topic: "Buổi 19 - Part 4", note: "", mastered: false, starred: false },
+            { id: 95, en: "Order form", pos: "n. phrase", vi: "Phiếu đặt hàng", topic: "Buổi 19 - Part 4", note: "", mastered: false, starred: false },
+            { id: 96, en: "Indicate", pos: "v.", vi: "Cho biết, chỉ ra", topic: "Buổi 19 - Part 4", note: "", mastered: false, starred: false },
+            { id: 97, en: "A set of 12-piece dinnerware", pos: "n. phrase", vi: "Một bộ đồ ăn gồm 12 món", topic: "Buổi 19 - Part 4", note: "", mastered: false, starred: false },
+            { id: 98, en: "Ceramic", pos: "adj./n.", vi: "Bằng gốm, sứ", topic: "Buổi 19 - Part 4", note: "", mastered: false, starred: false },
+            { id: 99, en: "Might be a mistake", pos: "v. phrase", vi: "Có thể là một sự nhầm lẫn", topic: "Buổi 19 - Part 4", note: "", mastered: false, starred: false },
+            { id: 100, en: "Mean to do something", pos: "v. phrase", vi: "Có ý định làm gì", topic: "Buổi 19 - Part 4", note: "", mastered: false, starred: false },
+            { id: 101, en: "Be processed", pos: "v. phrase", vi: "Được xử lý (đơn hàng)", topic: "Buổi 19 - Part 4", note: "", mastered: false, starred: false },
+            { id: 102, en: "Ideally", pos: "adv.", vi: "Lý tưởng nhất là", topic: "Buổi 19 - Part 4", note: "", mastered: false, starred: false },
+            { id: 103, en: "Make sure", pos: "v. phrase", vi: "Đảm bảo", topic: "Buổi 19 - Part 4", note: "", mastered: false, starred: false },
+            { id: 104, en: "Annual festival", pos: "n. phrase", vi: "Lễ hội hằng năm", topic: "Buổi 19 - Part 4", note: "", mastered: false, starred: false },
+            { id: 105, en: "Be held", pos: "v. phrase", vi: "Được tổ chức", topic: "Buổi 19 - Part 4", note: "", mastered: false, starred: false },
+            { id: 106, en: "Resident", pos: "n.", vi: "Cư dân", topic: "Buổi 19 - Part 4", note: "", mastered: false, starred: false },
+            { id: 107, en: "Offer someone the chance to do something", pos: "v. phrase", vi: "Mang đến cho ai cơ hội làm gì", topic: "Buổi 19 - Part 4", note: "", mastered: false, starred: false },
+            { id: 108, en: "Discover", pos: "v.", vi: "Khám phá", topic: "Buổi 19 - Part 4", note: "", mastered: false, starred: false },
+            { id: 109, en: "Art gallery", pos: "n. phrase", vi: "Phòng trưng bày nghệ thuật", topic: "Buổi 19 - Part 4", note: "", mastered: false, starred: false },
+            { id: 110, en: "Gallery owner", pos: "n. phrase", vi: "Chủ phòng trưng bày", topic: "Buổi 19 - Part 4", note: "", mastered: false, starred: false },
+            { id: 111, en: "Participating", pos: "adj.", vi: "Tham gia", topic: "Buổi 19 - Part 4", note: "", mastered: false, starred: false },
+            { id: 112, en: "Local restaurant", pos: "n. phrase", vi: "Nhà hàng địa phương", topic: "Buổi 19 - Part 4", note: "", mastered: false, starred: false },
+            { id: 113, en: "Be available", pos: "adj. phrase", vi: "Có sẵn", topic: "Buổi 19 - Part 4", note: "", mastered: false, starred: false },
+            { id: 114, en: "Pandemic", pos: "n.", vi: "Đại dịch", topic: "Buổi 19 - Part 4", note: "", mastered: false, starred: false },
+            { id: 115, en: "Be hit hard by", pos: "v. phrase", vi: "Bị ảnh hưởng nặng nề bởi", topic: "Buổi 19 - Part 4", note: "", mastered: false, starred: false },
+            { id: 116, en: "Significant decline", pos: "n. phrase", vi: "Sự sụt giảm đáng kể", topic: "Buổi 19 - Part 4", note: "", mastered: false, starred: false },
+            { id: 117, en: "Adopt measures", pos: "v. phrase", vi: "Áp dụng các biện pháp", topic: "Buổi 19 - Part 4", note: "", mastered: false, starred: false },
+            { id: 118, en: "Improve efficiency", pos: "v. phrase", vi: "Cải thiện hiệu suất", topic: "Buổi 19 - Part 4", note: "", mastered: false, starred: false },
+            { id: 119, en: "Reduce costs", pos: "v. phrase", vi: "Cắt giảm chi phí", topic: "Buổi 19 - Part 4", note: "", mastered: false, starred: false },
+            { id: 120, en: "Cope with", pos: "v. phrase", vi: "Đối phó với", topic: "Buổi 19 - Part 4", note: "", mastered: false, starred: false },
+            { id: 121, en: "Financial situation", pos: "n. phrase", vi: "Tình hình tài chính", topic: "Buổi 19 - Part 4", note: "", mastered: false, starred: false },
+            { id: 122, en: "Workforce", pos: "n.", vi: "Lực lượng lao động", topic: "Buổi 19 - Part 4", note: "", mastered: false, starred: false },
+            { id: 123, en: "Financial stability", pos: "n. phrase", vi: "Sự ổn định tài chính", topic: "Buổi 19 - Part 4", note: "", mastered: false, starred: false },
+
+            // --- Buổi 18 - Part 7 (124 - 150) ---
+            { id: 124, en: "Follow up on our conversation", pos: "v. phrase", vi: "Tiếp tục trao đổi về cuộc trò chuyện trước đó", topic: "Buổi 18 - Part 7", note: "", mastered: false, starred: false },
+            { id: 125, en: "Import the following items", pos: "v. phrase", vi: "Nhập khẩu những mặt hàng sau", topic: "Buổi 18 - Part 7", note: "", mastered: false, starred: false },
+            { id: 126, en: "Confirm", pos: "v.", vi: "Xác nhận", topic: "Buổi 18 - Part 7", note: "", mastered: false, starred: false },
+            { id: 127, en: "Be in stock", pos: "v. phrase", vi: "Có sẵn hàng trong kho", topic: "Buổi 18 - Part 7", note: "", mastered: false, starred: false },
+            { id: 128, en: "Product availability", pos: "n. phrase", vi: "Tình trạng sẵn có của sản phẩm", topic: "Buổi 18 - Part 7", note: "", mastered: false, starred: false },
+            { id: 129, en: "Expect the items to be shipped", pos: "v. phrase", vi: "Dự kiến hàng hóa được vận chuyển", topic: "Buổi 18 - Part 7", note: "", mastered: false, starred: false },
+            { id: 130, en: "Be reached at", pos: "v. phrase", vi: "Có thể được liên lạc qua...", topic: "Buổi 18 - Part 7", note: "", mastered: false, starred: false },
+            { id: 131, en: "Confirm my order", pos: "v. phrase", vi: "Xác nhận đơn đặt hàng", topic: "Buổi 18 - Part 7", note: "", mastered: false, starred: false },
+            { id: 132, en: "Send payment", pos: "v. phrase", vi: "Gửi khoản thanh toán", topic: "Buổi 18 - Part 7", note: "", mastered: false, starred: false },
+            { id: 133, en: "Via overnight mail", pos: "prep. phrase", vi: "Qua dịch vụ chuyển phát qua đêm", topic: "Buổi 18 - Part 7", note: "", mastered: false, starred: false },
+            { id: 134, en: "A reduction", pos: "n.", vi: "Sự giảm", topic: "Buổi 18 - Part 7", note: "", mastered: false, starred: false },
+            { id: 135, en: "A refund", pos: "n.", vi: "Sự hoàn tiền", topic: "Buổi 18 - Part 7", note: "", mastered: false, starred: false },
+            { id: 136, en: "An incorrect delivery", pos: "n. phrase", vi: "Sự giao hàng sai", topic: "Buổi 18 - Part 7", note: "", mastered: false, starred: false },
+            { id: 137, en: "Replace damaged products", pos: "v. phrase", vi: "Thay thế các sản phẩm bị hư hỏng", topic: "Buổi 18 - Part 7", note: "", mastered: false, starred: false },
+            { id: 138, en: "Mail a confirmation letter", pos: "v. phrase", vi: "Gửi thư xác nhận qua đường bưu điện", topic: "Buổi 18 - Part 7", note: "", mastered: false, starred: false },
+            { id: 139, en: "Fax a purchase order", pos: "v. phrase", vi: "Gửi đơn đặt hàng qua máy fax", topic: "Buổi 18 - Part 7", note: "", mastered: false, starred: false },
+            { id: 140, en: "Co-worker", pos: "n.", vi: "Đồng nghiệp", topic: "Buổi 18 - Part 7", note: "", mastered: false, starred: false },
+            { id: 141, en: "Financial consultant", pos: "n. phrase", vi: "Chuyên viên tư vấn tài chính", topic: "Buổi 18 - Part 7", note: "", mastered: false, starred: false },
+            { id: 142, en: "Employee", pos: "n.", vi: "Nhân viên", topic: "Buổi 18 - Part 7", note: "", mastered: false, starred: false },
+            { id: 143, en: "Travel agent", pos: "n. phrase", vi: "Nhân viên đại lý du lịch", topic: "Buổi 18 - Part 7", note: "", mastered: false, starred: false },
+            { id: 144, en: "Get to the hotel", pos: "v. phrase", vi: "Đến khách sạn", topic: "Buổi 18 - Part 7", note: "", mastered: false, starred: false },
+            { id: 145, en: "Confirm a client meeting", pos: "v. phrase", vi: "Xác nhận cuộc họp với khách hàng", topic: "Buổi 18 - Part 7", note: "", mastered: false, starred: false },
+            { id: 146, en: "Someone in finance", pos: "n. phrase", vi: "Ai đó ở bộ phận tài chính", topic: "Buổi 18 - Part 7", note: "", mastered: false, starred: false },
+            { id: 147, en: "A report from one's last trip", pos: "n. phrase", vi: "Báo cáo từ chuyến công tác gần nhất", topic: "Buổi 18 - Part 7", note: "", mastered: false, starred: false },
+            { id: 148, en: "Report", pos: "n./v.", vi: "Báo cáo", topic: "Buổi 18 - Part 7", note: "", mastered: false, starred: false },
+            { id: 149, en: "Get lost", pos: "v. phrase", vi: "Bị lạc mất", topic: "Buổi 18 - Part 7", note: "", mastered: false, starred: false },
+            { id: 150, en: "Most likely mean...", pos: "phrase", vi: "Có ý gì nhất", topic: "Buổi 18 - Part 7", note: "Câu hỏi từ vựng trong ngữ cảnh Part 7", mastered: false, starred: false },
+
+            // --- Buổi 17 - Part 3 (151 - 177) ---
+            { id: 151, en: "Do someone a favor", pos: "v. phrase", vi: "Giúp đỡ ai đó", topic: "Buổi 17 - Part 3", note: "", mastered: false, starred: false },
+            { id: 152, en: "Probably", pos: "adv.", vi: "Có lẽ", topic: "Buổi 17 - Part 3", note: "", mastered: false, starred: false },
+            { id: 153, en: "Take my shift", pos: "v. phrase", vi: "Làm thay ca làm của tôi", topic: "Buổi 17 - Part 3", note: "", mastered: false, starred: false },
+            { id: 154, en: "In exchange", pos: "adv. phrase", vi: "Để đổi lại", topic: "Buổi 17 - Part 3", note: "", mastered: false, starred: false },
+            { id: 155, en: "Take over a shift", pos: "v. phrase", vi: "Nhận làm thay một ca làm", topic: "Buổi 17 - Part 3", note: "", mastered: false, starred: false },
+            { id: 156, en: "Certainly", pos: "adv.", vi: "Chắc chắn, tất nhiên", topic: "Buổi 17 - Part 3", note: "", mastered: false, starred: false },
+            { id: 157, en: "Update the manager", pos: "v. phrase", vi: "Cập nhật cho người quản lý", topic: "Buổi 17 - Part 3", note: "", mastered: false, starred: false },
+            { id: 158, en: "Work schedule", pos: "n. phrase", vi: "Lịch làm việc", topic: "Buổi 17 - Part 3", note: "", mastered: false, starred: false },
+            { id: 159, en: "Support a team", pos: "v. phrase", vi: "Cổ vũ / hỗ trợ một đội", topic: "Buổi 17 - Part 3", note: "", mastered: false, starred: false },
+            { id: 160, en: "Exchange work shifts", pos: "v. phrase", vi: "Đổi ca làm việc", topic: "Buổi 17 - Part 3", note: "", mastered: false, starred: false },
+            { id: 161, en: "Price estimate", pos: "n. phrase", vi: "Bản ước tính chi phí", topic: "Buổi 17 - Part 3", note: "", mastered: false, starred: false },
+            { id: 162, en: "Have something painted", pos: "v. phrase", vi: "Thuê người sơn thứ gì đó", topic: "Buổi 17 - Part 3", note: "Cấu trúc truyền khiến: Have + O + V3/ed", mastered: false, starred: false },
+            { id: 163, en: "The whole exterior", pos: "n. phrase", vi: "Toàn bộ phần bên ngoài", topic: "Buổi 17 - Part 3", note: "", mastered: false, starred: false },
+            { id: 164, en: "Fence", pos: "n.", vi: "Hàng rào", topic: "Buổi 17 - Part 3", note: "", mastered: false, starred: false },
+            { id: 165, en: "Cost me $5,000", pos: "v. phrase", vi: "Tiêu tốn của tôi 5.000 đô la", topic: "Buổi 17 - Part 3", note: "", mastered: false, starred: false },
+            { id: 166, en: "Quite a bit more than expected", pos: "phrase", vi: "Cao hơn khá nhiều so với dự kiến", topic: "Buổi 17 - Part 3", note: "", mastered: false, starred: false },
+            { id: 167, en: "Cost of paint and supplies", pos: "n. phrase", vi: "Chi phí sơn và vật liệu", topic: "Buổi 17 - Part 3", note: "", mastered: false, starred: false },
+            { id: 168, en: "Quote someone a price", pos: "v. phrase", vi: "Báo giá cho ai", topic: "Buổi 17 - Part 3", note: "", mastered: false, starred: false },
+            { id: 169, en: "Offer a good deal", pos: "v. phrase", vi: "Đưa ra một mức giá tốt", topic: "Buổi 17 - Part 3", note: "", mastered: false, starred: false },
+            { id: 170, en: "A bit of a relief", pos: "n. phrase", vi: "Cảm thấy nhẹ nhõm hơn một chút", topic: "Buổi 17 - Part 3", note: "", mastered: false, starred: false },
+            { id: 171, en: "Additional charges", pos: "n. phrase", vi: "Các khoản phí phát sinh", topic: "Buổi 17 - Part 3", note: "", mastered: false, starred: false },
+            { id: 172, en: "Stay within our budget", pos: "v. phrase", vi: "Nằm trong phạm vi ngân sách", topic: "Buổi 17 - Part 3", note: "", mastered: false, starred: false },
+            { id: 173, en: "Home improvement project", pos: "n. phrase", vi: "Dự án cải tạo nhà cửa", topic: "Buổi 17 - Part 3", note: "", mastered: false, starred: false },
+            { id: 174, en: "Including the fence", pos: "prep. phrase", vi: "Bao gồm cả hàng rào", topic: "Buổi 17 - Part 3", note: "", mastered: false, starred: false },
+            { id: 175, en: "Relieved", pos: "adj.", vi: "Cảm thấy nhẹ nhõm", topic: "Buổi 17 - Part 3", note: "", mastered: false, starred: false },
+            { id: 176, en: "Complete on time", pos: "v. phrase", vi: "Hoàn thành đúng hạn", topic: "Buổi 17 - Part 3", note: "", mastered: false, starred: false },
+            { id: 177, en: "Cost estimate", pos: "n. phrase", vi: "Bản ước tính chi phí", topic: "Buổi 17 - Part 3", note: "", mastered: false, starred: false },
+
+            // --- Buổi 16 - Part 6 (178 - 197) ---
+            { id: 178, en: "Culinary adventures", pos: "n. phrase", vi: "Những trải nghiệm ẩm thực", topic: "Buổi 16 - Part 6", note: "", mastered: false, starred: false },
+            { id: 179, en: "For every taste", pos: "prep. phrase", vi: "Phù hợp với mọi khẩu vị", topic: "Buổi 16 - Part 6", note: "", mastered: false, starred: false },
+            { id: 180, en: "Award-winning chefs", pos: "n. phrase", vi: "Những đầu bếp từng đoạt giải thưởng", topic: "Buổi 16 - Part 6", note: "", mastered: false, starred: false },
+            { id: 181, en: "A classic dining experience", pos: "n. phrase", vi: "Trải nghiệm dùng bữa mang phong cách cổ điển", topic: "Buổi 16 - Part 6", note: "", mastered: false, starred: false },
+            { id: 182, en: "Be influenced by regional heritage", pos: "v. phrase", vi: "Chịu ảnh hưởng bởi di sản văn hóa địa phương", topic: "Buổi 16 - Part 6", note: "", mastered: false, starred: false },
+            { id: 183, en: "Casual fare", pos: "n. phrase", vi: "Các món ăn theo phong cách bình dân", topic: "Buổi 16 - Part 6", note: "Fare (n): đồ ăn thức uống phục vụ tại nhà hàng", mastered: false, starred: false },
+            { id: 184, en: "Seasonal dishes", pos: "n. phrase", vi: "Các món ăn theo mùa", topic: "Buổi 16 - Part 6", note: "", mastered: false, starred: false },
+            { id: 185, en: "Served on the stone terrace", pos: "v. phrase", vi: "Được phục vụ trên sân hiên lát đá", topic: "Buổi 16 - Part 6", note: "", mastered: false, starred: false },
+            { id: 186, en: "Handmade chocolates or pastries", pos: "n. phrase", vi: "Sô-cô-la hoặc bánh ngọt làm thủ công", topic: "Buổi 16 - Part 6", note: "", mastered: false, starred: false },
+            { id: 187, en: "An ideal vacation destination", pos: "n. phrase", vi: "Điểm đến nghỉ dưỡng lý tưởng", topic: "Buổi 16 - Part 6", note: "", mastered: false, starred: false },
+            { id: 188, en: "Career fair", pos: "n. phrase", vi: "Hội chợ việc làm", topic: "Buổi 16 - Part 6", note: "", mastered: false, starred: false },
+            { id: 189, en: "Biggest event of the year", pos: "n. phrase", vi: "Sự kiện lớn nhất trong năm", topic: "Buổi 16 - Part 6", note: "", mastered: false, starred: false },
+            { id: 190, en: "Even more participants", pos: "n. phrase", vi: "Nhiều người tham gia hơn nữa", topic: "Buổi 16 - Part 6", note: "", mastered: false, starred: false },
+            { id: 191, en: "Terrific way", pos: "n. phrase", vi: "Cách tuyệt vời", topic: "Buổi 16 - Part 6", note: "Terrific (adj): tuyệt vời", mastered: false, starred: false },
+            { id: 192, en: "Throughout the state", pos: "prep. phrase", vi: "Khắp tiểu bang", topic: "Buổi 16 - Part 6", note: "", mastered: false, starred: false },
+            { id: 193, en: "Open to the public", pos: "adj. phrase", vi: "Mở cửa cho công chúng", topic: "Buổi 16 - Part 6", note: "", mastered: false, starred: false },
+            { id: 194, en: "Receive free admission", pos: "v. phrase", vi: "Được miễn phí vé vào cửa", topic: "Buổi 16 - Part 6", note: "", mastered: false, starred: false },
+            { id: 195, en: "List of events", pos: "n. phrase", vi: "Danh sách các sự kiện", topic: "Buổi 16 - Part 6", note: "", mastered: false, starred: false },
+            { id: 196, en: "This year's fair", pos: "n. phrase", vi: "Hội chợ năm nay", topic: "Buổi 16 - Part 6", note: "", mastered: false, starred: false },
+            { id: 197, en: "Enclosure", pos: "n.", vi: "Tài liệu đính kèm", topic: "Buổi 16 - Part 6", note: "", mastered: false, starred: false },
+
+            // --- Buổi 15 - Part 1 (198 - 227) ---
+            { id: 198, en: "Collect paper", pos: "v. phrase", vi: "Thu thập giấy", topic: "Buổi 15 - Part 1", note: "Part 1: Mô tả tranh văn phòng", mastered: false, starred: false },
+            { id: 199, en: "Make a copy", pos: "v. phrase", vi: "Sao chép, in bản sao", topic: "Buổi 15 - Part 1", note: "", mastered: false, starred: false },
+            { id: 200, en: "Press a button", pos: "v. phrase", vi: "Ấn nút", topic: "Buổi 15 - Part 1", note: "", mastered: false, starred: false },
+            { id: 201, en: "Turn on the light", pos: "v. phrase", vi: "Bật đèn", topic: "Buổi 15 - Part 1", note: "", mastered: false, starred: false },
+            { id: 202, en: "Line up", pos: "v. phrase", vi: "Xếp hàng", topic: "Buổi 15 - Part 1", note: "", mastered: false, starred: false },
+            { id: 203, en: "Try on a coat", pos: "v. phrase", vi: "Thử mặc áo khoác", topic: "Buổi 15 - Part 1", note: "", mastered: false, starred: false },
+            { id: 204, en: "Attract customers", pos: "v. phrase", vi: "Thu hút khách hàng", topic: "Buổi 15 - Part 1", note: "", mastered: false, starred: false },
+            { id: 205, en: "Sportswear", pos: "n.", vi: "Quần áo thể thao", topic: "Buổi 15 - Part 1", note: "", mastered: false, starred: false },
+            { id: 206, en: "Pick up merchandise", pos: "v. phrase", vi: "Chọn, lấy hàng hóa", topic: "Buổi 15 - Part 1", note: "", mastered: false, starred: false },
+            { id: 207, en: "Point at", pos: "v. phrase", vi: "Chỉ vào", topic: "Buổi 15 - Part 1", note: "", mastered: false, starred: false },
+            { id: 208, en: "Stroller", pos: "n.", vi: "Xe đẩy em bé", topic: "Buổi 15 - Part 1", note: "", mastered: false, starred: false },
+            { id: 209, en: "Wear a helmet", pos: "v. phrase", vi: "Đội mũ bảo hiểm", topic: "Buổi 15 - Part 1", note: "", mastered: false, starred: false },
+            { id: 210, en: "Carry wooden shelves", pos: "v. phrase", vi: "Mang các kệ gỗ", topic: "Buổi 15 - Part 1", note: "", mastered: false, starred: false },
+            { id: 211, en: "Operate", pos: "v.", vi: "Vận hành", topic: "Buổi 15 - Part 1", note: "", mastered: false, starred: false },
+            { id: 212, en: "Wrap boxes", pos: "v. phrase", vi: "Bọc, đóng gói các hộp", topic: "Buổi 15 - Part 1", note: "", mastered: false, starred: false },
+            { id: 213, en: "Plastic", pos: "n./adj.", vi: "Nhựa", topic: "Buổi 15 - Part 1", note: "", mastered: false, starred: false },
+            { id: 214, en: "Lean on the door", pos: "v. phrase", vi: "Dựa vào cửa", topic: "Buổi 15 - Part 1", note: "", mastered: false, starred: false },
+            { id: 215, en: "Projector", pos: "n.", vi: "Máy chiếu", topic: "Buổi 15 - Part 1", note: "", mastered: false, starred: false },
+            { id: 216, en: "Deliver a presentation", pos: "v. phrase", vi: "Thuyết trình", topic: "Buổi 15 - Part 1", note: "", mastered: false, starred: false },
+            { id: 217, en: "Safety", pos: "n.", vi: "Sự an toàn", topic: "Buổi 15 - Part 1", note: "", mastered: false, starred: false },
+            { id: 218, en: "Hang the sign", pos: "v. phrase", vi: "Treo tấm biển", topic: "Buổi 15 - Part 1", note: "", mastered: false, starred: false },
+            { id: 219, en: "Sweep the floor", pos: "v. phrase", vi: "Quét sàn", topic: "Buổi 15 - Part 1", note: "", mastered: false, starred: false },
+            { id: 220, en: "Wipe down the table", pos: "v. phrase", vi: "Lau sạch mặt bàn", topic: "Buổi 15 - Part 1", note: "", mastered: false, starred: false },
+            { id: 221, en: "Stack the chairs", pos: "v. phrase", vi: "Xếp chồng các ghế", topic: "Buổi 15 - Part 1", note: "", mastered: false, starred: false },
+            { id: 222, en: "Load a truck", pos: "v. phrase", vi: "Chất hàng lên xe tải", topic: "Buổi 15 - Part 1", note: "", mastered: false, starred: false },
+            { id: 223, en: "Unload the goods", pos: "v. phrase", vi: "Dỡ hàng hóa xuống", topic: "Buổi 15 - Part 1", note: "", mastered: false, starred: false },
+            { id: 224, en: "Reach for an item", pos: "v. phrase", vi: "Với tay lấy một món đồ", topic: "Buổi 15 - Part 1", note: "", mastered: false, starred: false },
+            { id: 225, en: "Arrange the furniture", pos: "v. phrase", vi: "Sắp xếp đồ nội thất", topic: "Buổi 15 - Part 1", note: "", mastered: false, starred: false },
+            { id: 226, en: "Surround", pos: "v.", vi: "Bao quanh", topic: "Buổi 15 - Part 1", note: "", mastered: false, starred: false },
+            { id: 227, en: "Scaffolding", pos: "n.", vi: "Giàn giáo", topic: "Buổi 15 - Part 1", note: "Từ kinh điển mô tả tranh công trường Part 1", mastered: false, starred: false },
+
+            // --- Buổi 14 - Part 5 (228 - 251) ---
+            { id: 228, en: "Daily nonstop flights", pos: "n. phrase", vi: "Các chuyến bay thẳng hằng ngày", topic: "Buổi 14 - Part 5", note: "", mastered: false, starred: false },
+            { id: 229, en: "Undergo repair", pos: "v. phrase", vi: "Trải qua quá trình sửa chữa", topic: "Buổi 14 - Part 5", note: "", mastered: false, starred: false },
+            { id: 230, en: "Proceed straight", pos: "v. phrase", vi: "Tiếp tục đi thẳng", topic: "Buổi 14 - Part 5", note: "", mastered: false, starred: false },
+            { id: 231, en: "Without stopping", pos: "prep. phrase", vi: "Không dừng lại", topic: "Buổi 14 - Part 5", note: "", mastered: false, starred: false },
+            { id: 232, en: "Participation", pos: "n.", vi: "Sự tham gia", topic: "Buổi 14 - Part 5", note: "", mastered: false, starred: false },
+            { id: 233, en: "The largest ever", pos: "adj. phrase", vi: "Lớn nhất từ trước đến nay", topic: "Buổi 14 - Part 5", note: "", mastered: false, starred: false },
+            { id: 234, en: "Return", pos: "v.", vi: "Gửi lại; sự trở lại", topic: "Buổi 14 - Part 5", note: "", mastered: false, starred: false },
+            { id: 235, en: "The signed copy of the agreement", pos: "n. phrase", vi: "Bản thỏa thuận đã ký", topic: "Buổi 14 - Part 5", note: "", mastered: false, starred: false },
+            { id: 236, en: "Rental agreement", pos: "n. phrase", vi: "Hợp đồng thuê nhà", topic: "Buổi 14 - Part 5", note: "", mastered: false, starred: false },
+            { id: 237, en: "Apartment manager's office", pos: "n. phrase", vi: "Văn phòng quản lý căn hộ", topic: "Buổi 14 - Part 5", note: "", mastered: false, starred: false },
+            { id: 238, en: "Enclosed envelope", pos: "n. phrase", vi: "Phong bì đính kèm", topic: "Buổi 14 - Part 5", note: "", mastered: false, starred: false },
+            { id: 239, en: "Be encouraged", pos: "v. phrase", vi: "Được khuyến khích", topic: "Buổi 14 - Part 5", note: "", mastered: false, starred: false },
+            { id: 240, en: "Advertising strategy", pos: "n. phrase", vi: "Chiến lược quảng cáo", topic: "Buổi 14 - Part 5", note: "", mastered: false, starred: false },
+            { id: 241, en: "A comprehensive strategy", pos: "n. phrase", vi: "Một chiến lược toàn diện", topic: "Buổi 14 - Part 5", note: "", mastered: false, starred: false },
+            { id: 242, en: "Decrease", pos: "v.", vi: "Giảm", topic: "Buổi 14 - Part 5", note: "", mastered: false, starred: false },
+            { id: 243, en: "Transportation costs", pos: "n. phrase", vi: "Chi phí vận chuyển", topic: "Buổi 14 - Part 5", note: "", mastered: false, starred: false },
+            { id: 244, en: "Become familiar with", pos: "v. phrase", vi: "Làm quen với", topic: "Buổi 14 - Part 5", note: "", mastered: false, starred: false },
+            { id: 245, en: "Competitor", pos: "n.", vi: "Đối thủ cạnh tranh", topic: "Buổi 14 - Part 5", note: "", mastered: false, starred: false },
+            { id: 246, en: "Purchase of real estate", pos: "n. phrase", vi: "Việc mua bất động sản", topic: "Buổi 14 - Part 5", note: "", mastered: false, starred: false },
+            { id: 247, en: "A safe investment", pos: "n. phrase", vi: "Một khoản đầu tư an toàn", topic: "Buổi 14 - Part 5", note: "", mastered: false, starred: false },
+            { id: 248, en: "Risky", pos: "adj.", vi: "Rủi ro", topic: "Buổi 14 - Part 5", note: "", mastered: false, starred: false },
+            { id: 249, en: "Initially", pos: "adv.", vi: "Ban đầu", topic: "Buổi 14 - Part 5", note: "", mastered: false, starred: false },
+            { id: 250, en: "Real estate investment", pos: "n. phrase", vi: "Đầu tư bất động sản", topic: "Buổi 14 - Part 5", note: "", mastered: false, starred: false },
+            { id: 251, en: "Conveniently located", pos: "adj. phrase", vi: "Được đặt ở vị trí thuận tiện", topic: "Buổi 14 - Part 5", note: "", mastered: false, starred: false }
+        ];
+
+        // =========================================================================
+        // 2. BIẾN TRẠNG THÁI & LOCALSTORAGE
+        // =========================================================================
+        const STORAGE_KEY = 'toeic_fire_pastel_vocab_v2';
+        const THEME_KEY = 'toeic_fire_pastel_theme_v2';
+        const PALETTE_KEY = 'toeic_fire_pastel_palette_v2';
+        const STREAK_KEY = 'toeic_fire_pastel_streak_v2';
+        const VOICE_KEY = 'toeic_fire_pastel_voice_v2';
+
+        let vocabulary = [];
+        let filteredVocab = [];
+        let activeTopic = 'Tất cả';
+        let activeTab = 'flashcard';
+
+        // Flashcard state
+        let fcIndex = 0;
+        let isFlipped = false;
+        let autoPlayInterval = null;
+
+        // Quiz state
+        let currentQuizWord = null;
+        let quizScore = 0;
+        let quizTotal = 0;
+        let quizAnswered = false;
+        let quizWrongWords = [];
+        let quizQuestionTimer = null;
+        let quizSecondsLeft = 15;
+
+        // Typing state
+        let currentTypingWord = null;
+        let typingStreak = 0;
+        let typingHintLevel = 0;
+
+        // Matching state
+        let matchingCards = [];
+        let selectedMatchCards = [];
+        let matchedPairsCount = 0;
+        let matchingTimerInterval = null;
+        let matchingSeconds = 0;
+        let matchingLock = false;
+        let matchingCombo = 0;
+        let matchingMaxCombo = 0;
+
+        // Exam state
+        let examQuestions = [];
+        let examTimerInterval = null;
+        let examRemainingSeconds = 0;
+        let examStartTime = 0;
+        let lastExamWrongItems = [];
+
+        // =========================================================================
+        // 3. KHỞI TẠO & TIỆN ÍCH (THEME, PALETTE, STREAK, TTS)
+        // =========================================================================
+        function initApp() {
+            loadThemeAndPalette();
+            loadVoicePref();
+            updateStudyStreak();
+            loadVocabulary();
+            renderTopicPills();
+            applyFilters();
+            setupKeyboardShortcuts();
+            setupTouchSwipe();
+        }
+
+        function loadThemeAndPalette() {
+            const savedTheme = localStorage.getItem(THEME_KEY) || 'light';
+            const savedPalette = localStorage.getItem(PALETTE_KEY) || 'rose-peach';
+            const htmlEl = document.documentElement;
+
+            if (savedTheme === 'dark') {
+                htmlEl.classList.add('dark');
+                updateThemeUI(true);
+            } else {
+                htmlEl.classList.remove('dark');
+                updateThemeUI(false);
+            }
+            setPalette(savedPalette, false);
+        }
+
+        function setPalette(paletteName, notify = true) {
+            document.documentElement.setAttribute('data-palette', paletteName);
+            localStorage.setItem(PALETTE_KEY, paletteName);
+
+            document.querySelectorAll('.palette-dot').forEach(dot => {
+                if (dot.dataset.p === paletteName) {
+                    dot.classList.remove('opacity-70');
+                    dot.classList.add('ring-2', 'ring-offset-1', 'ring-[var(--accent)]', 'scale-110');
+                } else {
+                    dot.classList.add('opacity-70');
+                    dot.classList.remove('ring-2', 'ring-offset-1', 'ring-[var(--accent)]', 'scale-110');
+                }
+            });
+
+            if (notify) {
+                const names = {
+                    'rose-peach': 'Hồng Đào Pastel',
+                    'coral-warm': 'San Hô Ấm',
+                    'peach-milk': 'Cam Sữa',
+                    'fire-lavender': 'Oải Hương Lửa'
+                };
+                showToast(`Đã đổi sang tông màu ${names[paletteName] || 'Mệnh Hỏa'}`, 'info');
+            }
+        }
+
+        function updateThemeUI(isDark) {
+            const icon = document.getElementById('themeIcon');
+            const text = document.getElementById('themeText');
+            if (isDark) {
+                icon.className = 'fa-solid fa-sun text-amber-400';
+                text.textContent = 'Giao diện Sáng';
+            } else {
+                icon.className = 'fa-solid fa-moon text-accent';
+                text.textContent = 'Giao diện Tối';
+            }
+        }
+
+        document.getElementById('themeToggleBtn').addEventListener('click', () => {
+            const htmlEl = document.documentElement;
+            const isDark = htmlEl.classList.toggle('dark');
+            localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+            updateThemeUI(isDark);
+        });
+
+        function loadVoicePref() {
+            const savedVoice = localStorage.getItem(VOICE_KEY) || 'en-US';
+            document.getElementById('voiceAccentSelect').value = savedVoice;
+        }
+
+        function saveVoicePref() {
+            const val = document.getElementById('voiceAccentSelect').value;
+            localStorage.setItem(VOICE_KEY, val);
+            speakEnglish('Hello! Ready to study TOEIC.');
+        }
+
+        function updateStudyStreak() {
+            const today = new Date().toISOString().slice(0, 10);
+            let streakData = { count: 1, lastDate: today };
+            try {
+                const raw = localStorage.getItem(STREAK_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed.lastDate === today) {
+                        streakData = parsed;
+                    } else {
+                        const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+                        if (parsed.lastDate === yesterday) {
+                            streakData = { count: (parsed.count || 1) + 1, lastDate: today };
+                        } else {
+                            streakData = { count: 1, lastDate: today };
+                        }
+                    }
+                }
+                localStorage.setItem(STREAK_KEY, JSON.stringify(streakData));
+            } catch (e) {}
+            document.getElementById('statStreak').textContent = `${streakData.count} ngày`;
+        }
+
+        function loadVocabulary() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        vocabulary = parsed;
+                    } else {
+                        vocabulary = JSON.parse(JSON.stringify(DEFAULT_VOCABULARY));
+                        saveVocabulary();
+                    }
+                } else {
+                    vocabulary = JSON.parse(JSON.stringify(DEFAULT_VOCABULARY));
+                    saveVocabulary();
+                }
+            } catch (e) {
+                vocabulary = JSON.parse(JSON.stringify(DEFAULT_VOCABULARY));
+            }
+            updateGlobalStats();
+        }
+
+        function saveVocabulary() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(vocabulary));
+            } catch (e) {
+                showToast('Không thể lưu vào bộ nhớ trình duyệt!', 'error');
+            }
+            updateGlobalStats();
+        }
+
+        function updateGlobalStats() {
+            const total = vocabulary.length;
+            const mastered = vocabulary.filter(w => w.mastered).length;
+            const learning = total - mastered;
+            const percent = total > 0 ? Math.round((mastered / total) * 100) : 0;
+
+            document.getElementById('statTotal').textContent = total;
+            document.getElementById('statMastered').textContent = mastered;
+            document.getElementById('statLearning').textContent = learning;
+            document.getElementById('statProgressBar').style.width = `${percent}%`;
+            document.getElementById('statPercent').textContent = `${percent}%`;
+        }
+
+        // Web Speech API - Phát âm US / UK
+        function speakEnglish(text) {
+            if (!('speechSynthesis' in window)) {
+                showToast('Trình duyệt của bạn chưa hỗ trợ đọc giọng nói.', 'warning');
+                return;
+            }
+            window.speechSynthesis.cancel();
+            const cleanText = text.replace(/\(.*?\)/g, '').replace(/\.\.\./g, '').trim();
+            const utterance = new SpeechSynthesisUtterance(cleanText);
+            const selectedLang = document.getElementById('voiceAccentSelect').value || 'en-US';
+            utterance.lang = selectedLang;
+            utterance.rate = 0.92;
+
+            const voices = window.speechSynthesis.getVoices();
+            const matchedVoice = voices.find(v => v.lang.includes(selectedLang));
+            if (matchedVoice) utterance.voice = matchedVoice;
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // Toast thông báo thay thế alert()
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            
+            const colors = {
+                success: 'bg-emerald-600 text-white',
+                error: 'bg-rose-600 text-white',
+                warning: 'bg-amber-500 text-white',
+                info: 'btn-accent text-white'
+            };
+            const icons = {
+                success: 'fa-circle-check',
+                error: 'fa-circle-xmark',
+                warning: 'fa-triangle-exclamation',
+                info: 'fa-fire-flame-curved'
+            };
+
+            toast.className = `${colors[type] || colors.info} px-4 py-3 rounded-2xl shadow-lg flex items-center gap-2.5 text-sm font-semibold pointer-events-auto animate-pop`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info}"></i><span>${message}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(8px)';
+                toast.style.transition = 'all 0.25s ease';
+                setTimeout(() => toast.remove(), 260);
+            }, 2600);
+        }
+
+        // Modal xác nhận thay thế confirm()
+        function showConfirm(title, message, onConfirm) {
+            const modal = document.getElementById('confirmModal');
+            document.getElementById('confirmTitle').textContent = title;
+            document.getElementById('confirmMessage').textContent = message;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            const okBtn = document.getElementById('confirmOkBtn');
+            const cancelBtn = document.getElementById('confirmCancelBtn');
+
+            const cleanup = () => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                okBtn.onclick = null;
+                cancelBtn.onclick = null;
+            };
+
+            cancelBtn.onclick = cleanup;
+            okBtn.onclick = () => {
+                cleanup();
+                onConfirm();
+            };
+        }
+
+        // =========================================================================
+        // 4. ĐIỀU HƯỚNG TAB & BỘ LỌC CHỦ ĐỀ / TÌM KIẾM
+        // =========================================================================
+        function switchTab(tabName) {
+            activeTab = tabName;
+            stopAutoPlay();
+            clearInterval(quizQuestionTimer);
+
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                if (btn.dataset.tab === tabName) {
+                    btn.className = 'nav-tab flex items-center justify-center gap-2 py-3 px-4 rounded-2xl font-bold text-sm btn-accent transition';
+                } else {
+                    btn.className = 'nav-tab flex items-center justify-center gap-2 py-3 px-4 rounded-2xl font-semibold text-sm pastel-card hover:border-accent transition';
+                }
+            });
+
+            document.querySelectorAll('.tab-view').forEach(view => view.classList.add('hidden'));
+            document.getElementById(`view-${tabName}`).classList.remove('hidden');
+
+            const filterBar = document.getElementById('filterBar');
+            if (tabName === 'exam') {
+                filterBar.classList.add('hidden');
+                populateExamTopics();
+            } else {
+                filterBar.classList.remove('hidden');
+            }
+
+            if (tabName === 'flashcard') renderFlashcard();
+            if (tabName === 'quiz') initQuizQuestion();
+            if (tabName === 'typing') initTypingQuestion();
+            if (tabName === 'matching') initMatchingGame();
+            if (tabName === 'manage') renderManageList();
+        }
+
+        function getUniqueTopics() {
+            const topics = [...new Set(vocabulary.map(w => w.topic))];
+            return ['Tất cả', ...topics];
+        }
+
+        function renderTopicPills() {
+            const container = document.getElementById('topicPillsContainer');
+            const datalist = document.getElementById('topicSuggestions');
+            const topics = getUniqueTopics();
+
+            container.innerHTML = topics.map(topic => {
+                const isActive = topic === activeTopic;
+                const count = topic === 'Tất cả' 
+                    ? vocabulary.length 
+                    : vocabulary.filter(w => w.topic === topic).length;
+
+                return `
+                    <button onclick="selectTopic('${topic.replace(/'/g, "\\'")}')" 
+                        class="whitespace-nowrap px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${
+                            isActive 
+                            ? 'btn-accent shadow-sm' 
+                            : 'pastel-soft hover:border-accent opacity-85 hover:opacity-100'
+                        }">
+                        <span>${topic}</span>
+                        <span class="px-1.5 py-0.2 rounded-md text-[10px] ${isActive ? 'bg-white/25 text-white' : 'bg-accent-soft text-accent'}">${count}</span>
+                    </button>
+                `;
+            }).join('');
+
+            datalist.innerHTML = topics.filter(t => t !== 'Tất cả').map(t => `<option value="${t}">`).join('');
+        }
+
+        function selectTopic(topic) {
+            activeTopic = topic;
+            renderTopicPills();
+            applyFilters();
+        }
+
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            applyFilters();
+        }
+
+        function applyFilters() {
+            const statusVal = document.getElementById('statusFilter').value;
+            const query = document.getElementById('searchInput').value.trim().toLowerCase();
+            const clearBtn = document.getElementById('clearSearchBtn');
+
+            if (query.length > 0) clearBtn.classList.remove('hidden');
+            else clearBtn.classList.add('hidden');
+
+            filteredVocab = vocabulary.filter(item => {
+                const matchTopic = activeTopic === 'Tất cả' || item.topic === activeTopic;
+                let matchStatus = true;
+                if (statusVal === 'mastered') matchStatus = item.mastered;
+                else if (statusVal === 'unmastered') matchStatus = !item.mastered;
+                else if (statusVal === 'starred') matchStatus = !!item.starred;
+
+                const matchQuery = !query || item.en.toLowerCase().includes(query) || item.vi.toLowerCase().includes(query) || item.pos.toLowerCase().includes(query);
+                return matchTopic && matchStatus && matchQuery;
+            });
+
+            document.getElementById('filteredCountBadge').textContent = `${filteredVocab.length} từ`;
+            fcIndex = 0;
+            isFlipped = false;
+
+            if (activeTab === 'flashcard') renderFlashcard();
+            if (activeTab === 'quiz') initQuizQuestion();
+            if (activeTab === 'typing') initTypingQuestion();
+            if (activeTab === 'matching') initMatchingGame();
+            if (activeTab === 'manage') renderManageList();
+        }
+
+        // =========================================================================
+        // 5. CHẾ ĐỘ 1: FLASHCARD 3D
+        // =========================================================================
+        function renderFlashcard() {
+            const inner = document.getElementById('flashcardInner');
+            inner.classList.remove('is-flipped');
+            isFlipped = false;
+
+            if (filteredVocab.length === 0) {
+                document.getElementById('fcCounter').textContent = '0 / 0';
+                document.getElementById('fcDeckProgress').style.width = '0%';
+                document.getElementById('fcEnglishWord').textContent = 'Không tìm thấy từ vựng';
+                document.getElementById('fcPosFront').textContent = 'Trống';
+                document.getElementById('fcTopicFront').textContent = activeTopic;
+                document.getElementById('fcVietnameseMeaning').textContent = 'Hãy thay đổi bộ lọc hoặc thêm từ mới!';
+                document.getElementById('fcEnglishSub').textContent = '';
+                document.getElementById('fcNoteDisplay').textContent = '';
+                document.getElementById('fcStatusBadge').textContent = 'Trống';
+                return;
+            }
+
+            if (fcIndex >= filteredVocab.length) fcIndex = 0;
+            if (fcIndex < 0) fcIndex = filteredVocab.length - 1;
+
+            const card = filteredVocab[fcIndex];
+            const progressPct = Math.round(((fcIndex + 1) / filteredVocab.length) * 100);
+
+            document.getElementById('fcCounter').textContent = `Thẻ ${fcIndex + 1} / ${filteredVocab.length}`;
+            document.getElementById('fcDeckProgress').style.width = `${progressPct}%`;
+            document.getElementById('fcTopicFront').textContent = card.topic;
+            document.getElementById('fcTopicBack').textContent = card.topic;
+            document.getElementById('fcPosFront').textContent = card.pos;
+            document.getElementById('fcEnglishWord').textContent = card.en;
+            document.getElementById('fcEnglishSub').innerHTML = `${card.en} <span class="italic">(${card.pos})</span>`;
+            document.getElementById('fcVietnameseMeaning').textContent = card.vi;
+            document.getElementById('fcNoteDisplay').textContent = card.note ? `💡 ${card.note}` : '';
+
+            // Cập nhật trạng thái ngôi sao yêu thích
+            const starHtml = card.starred ? '<i class="fa-solid fa-star"></i>' : '<i class="fa-regular fa-star"></i>';
+            document.getElementById('fcStarBtnFront').innerHTML = starHtml;
+            document.getElementById('fcStarBtnBack').innerHTML = starHtml;
+
+            const statusBadge = document.getElementById('fcStatusBadge');
+            if (card.mastered) {
+                statusBadge.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
+                statusBadge.innerHTML = '<i class="fa-solid fa-check mr-1"></i>Đã thuộc';
+            } else {
+                statusBadge.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300';
+                statusBadge.innerHTML = '<i class="fa-solid fa-clock mr-1"></i>Cần ôn';
+            }
+        }
+
+        function flipFlashcard() {
+            if (filteredVocab.length === 0) return;
+            isFlipped = !isFlipped;
+            document.getElementById('flashcardInner').classList.toggle('is-flipped', isFlipped);
+        }
+
+        function nextFlashcard() {
+            if (filteredVocab.length === 0) return;
+            fcIndex = (fcIndex + 1) % filteredVocab.length;
+            renderFlashcard();
+        }
+
+        function prevFlashcard() {
+            if (filteredVocab.length === 0) return;
+            fcIndex = (fcIndex - 1 + filteredVocab.length) % filteredVocab.length;
+            renderFlashcard();
+        }
+
+        function speakCurrentWord() {
+            if (filteredVocab.length === 0) return;
+            speakEnglish(filteredVocab[fcIndex].en);
+        }
+
+        function toggleStarCurrent() {
+            if (filteredVocab.length === 0) return;
+            const currentId = filteredVocab[fcIndex].id;
+            const target = vocabulary.find(w => w.id === currentId);
+            if (target) {
+                target.starred = !target.starred;
+                saveVocabulary();
+                renderFlashcard();
+                showToast(target.starred ? `Đã thêm "${target.en}" vào Yêu thích ★` : `Đã bỏ yêu thích "${target.en}"`, 'info');
+            }
+        }
+
+        function markCurrentWord(isMastered) {
+            if (filteredVocab.length === 0) return;
+            const currentId = filteredVocab[fcIndex].id;
+            const target = vocabulary.find(w => w.id === currentId);
+            if (target) {
+                target.mastered = isMastered;
+                saveVocabulary();
+                renderTopicPills();
+                showToast(isMastered ? `Đã thuộc: "${target.en}"` : `Đưa "${target.en}" vào Cần ôn`, isMastered ? 'success' : 'info');
+                
+                const statusVal = document.getElementById('statusFilter').value;
+                if (statusVal !== 'all') {
+                    applyFilters();
+                } else {
+                    nextFlashcard();
+                }
+            }
+        }
+
+        function shuffleFlashcards() {
+            if (filteredVocab.length <= 1) return;
+            for (let i = filteredVocab.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [filteredVocab[i], filteredVocab[j]] = [filteredVocab[j], filteredVocab[i]];
+            }
+            fcIndex = 0;
+            renderFlashcard();
+            showToast('Đã xáo trộn ngẫu nhiên bộ thẻ!', 'info');
+        }
+
+        function toggleAutoPlay() {
+            if (autoPlayInterval) {
+                stopAutoPlay();
+            } else {
+                if (filteredVocab.length === 0) return;
+                document.getElementById('autoPlayIcon').className = 'fa-solid fa-pause text-rose-500';
+                document.getElementById('autoPlayText').textContent = 'Dừng phát';
+                speakCurrentWord();
+                let step = 0;
+                autoPlayInterval = setInterval(() => {
+                    if (step % 2 === 0) {
+                        flipFlashcard();
+                    } else {
+                        nextFlashcard();
+                        speakCurrentWord();
+                    }
+                    step++;
+                }, 2600);
+                showToast('Đã bật chế độ tự động học', 'info');
+            }
+        }
+
+        function stopAutoPlay() {
+            if (autoPlayInterval) {
+                clearInterval(autoPlayInterval);
+                autoPlayInterval = null;
+                document.getElementById('autoPlayIcon').className = 'fa-solid fa-play text-accent';
+                document.getElementById('autoPlayText').textContent = 'Tự động phát';
+            }
+        }
+
+        // Phím tắt: Space (lật), ArrowLeft/Right (chuyển), S (yêu thích), M (đã thuộc)
+        function setupKeyboardShortcuts() {
+            document.addEventListener('keydown', (e) => {
+                if (activeTab !== 'flashcard') return;
+                if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+
+                if (e.code === 'Space') {
+                    e.preventDefault();
+                    flipFlashcard();
+                } else if (e.code === 'ArrowRight') {
+                    nextFlashcard();
+                } else if (e.code === 'ArrowLeft') {
+                    prevFlashcard();
+                } else if (e.key === 's' || e.key === 'S') {
+                    toggleStarCurrent();
+                } else if (e.key === 'm' || e.key === 'M') {
+                    markCurrentWord(true);
+                }
+            });
+        }
+
+        function setupTouchSwipe() {
+            const stage = document.getElementById('flashcardStage');
+            let touchStartX = 0;
+            stage.addEventListener('touchstart', e => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            stage.addEventListener('touchend', e => {
+                const diff = e.changedTouches[0].screenX - touchStartX;
+                if (Math.abs(diff) > 55) {
+                    if (diff < 0) nextFlashcard();
+                    else prevFlashcard();
+                }
+            }, { passive: true });
+        }
+
+        // =========================================================================
+        // 6. CHẾ ĐỘ 2: TRẮC NGHIỆM (MULTIPLE CHOICE QUIZ + TIMED + WRONG REVIEW)
+        // =========================================================================
+        function initQuizQuestion() {
+            clearInterval(quizQuestionTimer);
+            const pool = filteredVocab.length >= 4 ? filteredVocab : vocabulary;
+            const grid = document.getElementById('quizOptionsGrid');
+            const feedbackBox = document.getElementById('quizFeedbackBox');
+            const timerWrap = document.getElementById('quizTimerBarWrap');
+            const timerBar = document.getElementById('quizTimerBar');
+
+            feedbackBox.classList.add('hidden');
+            quizAnswered = false;
+
+            if (pool.length < 4) {
+                grid.innerHTML = `<p class="text-center opacity-70 py-6">Cần ít nhất 4 từ vựng để tạo bài trắc nghiệm.</p>`;
+                return;
+            }
+
+            currentQuizWord = pool[Math.floor(Math.random() * pool.length)];
+            const direction = document.getElementById('quizDirection').value;
+            const timerMode = document.getElementById('quizTimerMode').value;
+
+            document.getElementById('quizTopicBadge').textContent = currentQuizWord.topic;
+            document.getElementById('quizPosBadge').textContent = currentQuizWord.pos;
+
+            const speakBtn = document.getElementById('quizSpeakBtn');
+            if (direction === 'en-vi') {
+                document.getElementById('quizQuestionText').textContent = currentQuizWord.en;
+                speakBtn.classList.remove('hidden');
+            } else {
+                document.getElementById('quizQuestionText').textContent = currentQuizWord.vi;
+                speakBtn.classList.add('hidden');
+            }
+
+            const distractors = vocabulary
+                .filter(w => w.id !== currentQuizWord.id)
+                .sort(() => 0.5 - Math.random())
+                .slice(0, 3);
+
+            const options = [currentQuizWord, ...distractors].sort(() => 0.5 - Math.random());
+            const labels = ['A', 'B', 'C', 'D'];
+
+            grid.innerHTML = options.map((opt, idx) => {
+                const displayText = direction === 'en-vi' ? opt.vi : `${opt.en} (${opt.pos})`;
+                return `
+                    <button type="button" onclick="handleQuizChoice(${opt.id})" data-id="${opt.id}"
+                        class="quiz-opt-btn w-full text-left p-4 rounded-2xl pastel-soft hover:border-accent font-semibold text-sm sm:text-base flex items-center gap-3.5 transition">
+                        <span class="w-8 h-8 rounded-xl bg-accent-soft text-accent font-bold flex items-center justify-center shrink-0">${labels[idx]}</span>
+                        <span class="flex-1">${displayText}</span>
+                    </button>
+                `;
+            }).join('');
+
+            if (timerMode === 'timed') {
+                timerWrap.classList.remove('hidden');
+                quizSecondsLeft = 15;
+                timerBar.style.width = '100%';
+                quizQuestionTimer = setInterval(() => {
+                    quizSecondsLeft--;
+                    timerBar.style.width = `${Math.max(0, (quizSecondsLeft / 15) * 100)}%`;
+                    if (quizSecondsLeft <= 0) {
+                        clearInterval(quizQuestionTimer);
+                        handleQuizChoice(-1); // Hết giờ tính sai
+                    }
+                }, 1000);
+            } else {
+                timerWrap.classList.add('hidden');
+            }
+        }
+
+        function handleQuizChoice(selectedId) {
+            if (quizAnswered) return;
+            clearInterval(quizQuestionTimer);
+            quizAnswered = true;
+            quizTotal++;
+
+            const isCorrect = selectedId === currentQuizWord.id;
+            if (isCorrect) {
+                quizScore++;
+            } else {
+                if (!quizWrongWords.some(w => w.id === currentQuizWord.id)) {
+                    quizWrongWords.unshift(currentQuizWord);
+                }
+                renderQuizWrongReview();
+            }
+
+            document.getElementById('quizScore').textContent = quizScore;
+            document.getElementById('quizTotal').textContent = quizTotal;
+
+            document.querySelectorAll('.quiz-opt-btn').forEach(btn => {
+                const id = Number(btn.dataset.id);
+                btn.disabled = true;
+                if (id === currentQuizWord.id) {
+                    btn.className = 'quiz-opt-btn w-full text-left p-4 rounded-2xl bg-emerald-500/20 border-2 border-emerald-500 text-emerald-800 dark:text-emerald-200 font-bold text-sm sm:text-base flex items-center gap-3.5';
+                } else if (id === selectedId && !isCorrect) {
+                    btn.className = 'quiz-opt-btn w-full text-left p-4 rounded-2xl bg-rose-500/20 border-2 border-rose-500 text-rose-800 dark:text-rose-200 font-bold text-sm sm:text-base flex items-center gap-3.5 animate-shake';
+                } else {
+                    btn.classList.add('opacity-50');
+                }
+            });
+
+            const feedbackBox = document.getElementById('quizFeedbackBox');
+            const feedbackText = document.getElementById('quizFeedbackText');
+            feedbackBox.classList.remove('hidden');
+
+            if (isCorrect) {
+                feedbackBox.className = 'rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3 bg-emerald-500/15 text-emerald-800 dark:text-emerald-200 animate-pop';
+                feedbackText.innerHTML = `<i class="fa-solid fa-circle-check mr-1.5"></i>Chính xác! <strong>${currentQuizWord.en}</strong> (${currentQuizWord.pos}) = ${currentQuizWord.vi}`;
+            } else {
+                const prefix = selectedId === -1 ? 'Hết giờ!' : 'Chưa đúng!';
+                feedbackBox.className = 'rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3 bg-rose-500/15 text-rose-800 dark:text-rose-200 animate-pop';
+                feedbackText.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1.5"></i>${prefix} Đáp án: <strong>${currentQuizWord.en}</strong> — ${currentQuizWord.vi}`;
+            }
+            speakEnglish(currentQuizWord.en);
+        }
+
+        function renderQuizWrongReview() {
+            const wrap = document.getElementById('quizWrongReviewWrap');
+            const list = document.getElementById('quizWrongList');
+            document.getElementById('quizWrongCount').textContent = quizWrongWords.length;
+            wrap.classList.remove('hidden');
+
+            list.innerHTML = quizWrongWords.map(w => `
+                <div class="p-2.5 rounded-xl pastel-soft text-xs flex items-center justify-between gap-2">
+                    <div>
+                        <strong class="text-accent">${w.en}</strong> <span class="opacity-70">(${w.pos})</span>: ${w.vi}
+                    </div>
+                    <button onclick="speakEnglish('${w.en.replace(/'/g, "\\'")}')" class="text-accent px-1.5"><i class="fa-solid fa-volume-high"></i></button>
+                </div>
+            `).join('');
+        }
+
+        function clearQuizHistory() {
+            quizScore = 0;
+            quizTotal = 0;
+            quizWrongWords = [];
+            document.getElementById('quizScore').textContent = '0';
+            document.getElementById('quizTotal').textContent = '0';
+            document.getElementById('quizWrongReviewWrap').classList.add('hidden');
+            initQuizQuestion();
+        }
+
+        function speakQuizWord() {
+            if (currentQuizWord) speakEnglish(currentQuizWord.en);
+        }
+
+        // =========================================================================
+        // 7. CHẾ ĐỘ 3: GÕ TỪ VỰNG THEO NGHĨA (TYPING PRACTICE)
+        // =========================================================================
+        function initTypingQuestion() {
+            const pool = filteredVocab.length > 0 ? filteredVocab : vocabulary;
+            const input = document.getElementById('typingInput');
+            const resultBox = document.getElementById('typingResultBox');
+            const submitBtn = document.getElementById('typingSubmitBtn');
+
+            resultBox.classList.add('hidden');
+            input.value = '';
+            input.disabled = false;
+            submitBtn.disabled = false;
+            typingHintLevel = 0;
+            document.getElementById('typingHintDisplay').textContent = '';
+
+            if (pool.length === 0) return;
+
+            currentTypingWord = pool[Math.floor(Math.random() * pool.length)];
+            document.getElementById('typingTopic').textContent = currentTypingWord.topic;
+            document.getElementById('typingPos').textContent = currentTypingWord.pos;
+            document.getElementById('typingLengthBadge').textContent = `${currentTypingWord.en.length} ký tự`;
+            document.getElementById('typingMeaning').textContent = currentTypingWord.vi;
+            setTimeout(() => input.focus(), 50);
+        }
+
+        function normalizeString(str) {
+            return str.toLowerCase().replace(/[?.!,]/g, '').replace(/\s+/g, ' ').trim();
+        }
+
+        function giveTypingHint() {
+            if (!currentTypingWord) return;
+            const target = currentTypingWord.en;
+            typingHintLevel++;
+            const revealed = target.split('').map((ch, idx) => {
+                if (ch === ' ') return ' ';
+                if (idx < typingHintLevel) return ch;
+                return '_';
+            }).join('');
+            document.getElementById('typingHintDisplay').textContent = `Gợi ý (${target.length} ký tự): ${revealed}`;
+            document.getElementById('typingInput').focus();
+        }
+
+        function revealTypingAnswer() {
+            if (!currentTypingWord) return;
+            showTypingResult(false, true);
+        }
+
+        function checkTypingAnswer(e) {
+            e.preventDefault();
+            if (!currentTypingWord) return;
+            const userVal = normalizeString(document.getElementById('typingInput').value);
+            const targetClean = normalizeString(currentTypingWord.en.replace(/\(.*?\)/g, ''));
+            const targetFull = normalizeString(currentTypingWord.en);
+
+            if (!userVal) {
+                showToast('Vui lòng nhập từ tiếng Anh trước khi kiểm tra!', 'warning');
+                return;
+            }
+
+            const isCorrect = userVal === targetClean || userVal === targetFull;
+            showTypingResult(isCorrect, false);
+        }
+
+        function showTypingResult(isCorrect, isRevealed) {
+            const input = document.getElementById('typingInput');
+            const resultBox = document.getElementById('typingResultBox');
+            const resultMsg = document.getElementById('typingResultMsg');
+            const submitBtn = document.getElementById('typingSubmitBtn');
+
+            input.disabled = true;
+            submitBtn.disabled = true;
+            resultBox.classList.remove('hidden');
+
+            if (isCorrect) {
+                typingStreak++;
+                resultBox.className = 'rounded-2xl p-4 text-center space-y-3 bg-emerald-500/15 text-emerald-800 dark:text-emerald-200 animate-pop';
+                resultMsg.innerHTML = `<i class="fa-solid fa-sparkles mr-1"></i>Chính xác tuyệt đối: <strong>${currentTypingWord.en}</strong>`;
+            } else {
+                typingStreak = 0;
+                resultBox.className = 'rounded-2xl p-4 text-center space-y-3 bg-rose-500/15 text-rose-800 dark:text-rose-200 animate-pop';
+                resultMsg.innerHTML = `${isRevealed ? 'Đáp án là:' : 'Chưa đúng! Đáp án chính xác là:'} <strong class="underline">${currentTypingWord.en}</strong>`;
+            }
+
+            document.getElementById('typingStreak').textContent = typingStreak;
+            speakEnglish(currentTypingWord.en);
+        }
+
+        function speakTypingWord() {
+            if (currentTypingWord) speakEnglish(currentTypingWord.en);
+        }
+
+        // =========================================================================
+        // 8. CHẾ ĐỘ 4: GHÉP THẺ NỐI TỪ (MATCHING GAME + COMBO)
+        // =========================================================================
+        function initMatchingGame() {
+            clearInterval(matchingTimerInterval);
+            matchingSeconds = 0;
+            matchedPairsCount = 0;
+            selectedMatchCards = [];
+            matchingLock = false;
+            matchingCombo = 0;
+            matchingMaxCombo = 0;
+
+            document.getElementById('matchingTimer').textContent = '00:00';
+            document.getElementById('matchingCombo').textContent = '0';
+            document.getElementById('matchingWinBox').classList.add('hidden');
+
+            const pool = filteredVocab.length >= 6 ? filteredVocab : vocabulary;
+            const grid = document.getElementById('matchingGrid');
+
+            if (pool.length < 6) {
+                grid.innerHTML = `<p class="col-span-full text-center py-6 opacity-70">Cần ít nhất 6 từ vựng để chơi ghép thẻ.</p>`;
+                return;
+            }
+
+            const chosen = [...pool].sort(() => 0.5 - Math.random()).slice(0, 6);
+            matchingCards = [];
+
+            chosen.forEach(item => {
+                matchingCards.push({ uid: `en-${item.id}`, pairId: item.id, text: item.en, sub: item.pos, lang: 'en' });
+                matchingCards.push({ uid: `vi-${item.id}`, pairId: item.id, text: item.vi, sub: '', lang: 'vi' });
+            });
+
+            matchingCards.sort(() => 0.5 - Math.random());
+
+            grid.innerHTML = matchingCards.map((card, idx) => `
+                <button type="button" onclick="handleMatchCardClick(${idx})" id="match-card-${idx}"
+                    class="min-h-[96px] p-3.5 rounded-2xl pastel-soft hover:border-accent flex flex-col items-center justify-center text-center transition duration-200 select-none">
+                    <span class="font-bold text-xs sm:text-sm leading-snug">${card.text}</span>
+                    ${card.sub ? `<span class="mt-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-accent-soft text-accent">${card.sub}</span>` : ''}
+                </button>
+            `).join('');
+
+            matchingTimerInterval = setInterval(() => {
+                matchingSeconds++;
+                const mins = String(Math.floor(matchingSeconds / 60)).padStart(2, '0');
+                const secs = String(matchingSeconds % 60).padStart(2, '0');
+                document.getElementById('matchingTimer').textContent = `${mins}:${secs}`;
+            }, 1000);
+        }
+
+        function handleMatchCardClick(idx) {
+            if (matchingLock) return;
+            const cardEl = document.getElementById(`match-card-${idx}`);
+            if (!cardEl || cardEl.disabled || selectedMatchCards.some(c => c.idx === idx)) return;
+
+            cardEl.classList.add('ring-2', 'ring-[var(--accent)]', 'bg-accent-soft');
+            if (matchingCards[idx].lang === 'en') {
+                speakEnglish(matchingCards[idx].text);
+            }
+
+            selectedMatchCards.push({ idx, card: matchingCards[idx], el: cardEl });
+
+            if (selectedMatchCards.length === 2) {
+                matchingLock = true;
+                const [first, second] = selectedMatchCards;
+
+                if (first.card.pairId === second.card.pairId && first.card.lang !== second.card.lang) {
+                    matchingCombo++;
+                    if (matchingCombo > matchingMaxCombo) matchingMaxCombo = matchingCombo;
+                    document.getElementById('matchingCombo').textContent = matchingCombo;
+
+                    setTimeout(() => {
+                        [first.el, second.el].forEach(el => {
+                            el.disabled = true;
+                            el.className = 'min-h-[96px] p-3.5 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-700 dark:text-emerald-300 flex flex-col items-center justify-center text-center opacity-55 scale-95 transition';
+                        });
+                        matchedPairsCount++;
+                        selectedMatchCards = [];
+                        matchingLock = false;
+
+                        if (matchedPairsCount === 6) {
+                            clearInterval(matchingTimerInterval);
+                            const timeStr = document.getElementById('matchingTimer').textContent;
+                            document.getElementById('matchingWinSummary').textContent = `Hoàn thành 6 cặp từ trong ${timeStr} • Combo tối đa: ${matchingMaxCombo}x!`;
+                            document.getElementById('matchingWinBox').classList.remove('hidden');
+                        }
+                    }, 240);
+                } else {
+                    matchingCombo = 0;
+                    document.getElementById('matchingCombo').textContent = '0';
+                    [first.el, second.el].forEach(el => {
+                        el.classList.add('bg-rose-500/20', 'animate-shake');
+                    });
+                    setTimeout(() => {
+                        [first.el, second.el].forEach(el => {
+                            el.classList.remove('ring-2', 'ring-[var(--accent)]', 'bg-accent-soft', 'bg-rose-500/20', 'animate-shake');
+                        });
+                        selectedMatchCards = [];
+                        matchingLock = false;
+                    }, 500);
+                }
+            }
+        }
+
+        // =========================================================================
+        // 9. CHẾ ĐỘ 5: KIỂM TRA TỔNG HỢP (EXAM MODE + TẢI PHIẾU LỖI)
+        // =========================================================================
+        function populateExamTopics() {
+            const select = document.getElementById('examTopicSelect');
+            const topics = getUniqueTopics();
+            select.innerHTML = topics.map(t => {
+                const count = t === 'Tất cả' ? vocabulary.length : vocabulary.filter(w => w.topic === t).length;
+                return `<option value="${t}">${t} (${count} từ)</option>`;
+            }).join('');
+        }
+
+        function startExam() {
+            const selectedTopic = document.getElementById('examTopicSelect').value;
+            const requestedCount = Number(document.getElementById('examCountSelect').value);
+            const examType = document.getElementById('examTypeSelect').value;
+
+            let pool = selectedTopic === 'Tất cả'
+                ? [...vocabulary]
+                : vocabulary.filter(w => w.topic === selectedTopic);
+
+            if (pool.length < 4) {
+                showToast('Chủ đề này cần tối thiểu 4 từ để tạo đề kiểm tra!', 'warning');
+                return;
+            }
+
+            const actualCount = Math.min(requestedCount, pool.length);
+            const chosenWords = pool.sort(() => 0.5 - Math.random()).slice(0, actualCount);
+
+            examQuestions = chosenWords.map((word, index) => {
+                const qType = examType === 'mixed' && index % 3 === 2 ? 'typing' : 'mc';
+                let options = [];
+                if (qType === 'mc') {
+                    const distractors = vocabulary
+                        .filter(w => w.id !== word.id)
+                        .sort(() => 0.5 - Math.random())
+                        .slice(0, 3);
+                    options = [word, ...distractors].sort(() => 0.5 - Math.random());
+                }
+                return { index, word, type: qType, options, userAnswer: '' };
+            });
+
+            document.getElementById('examSetupPanel').classList.add('hidden');
+            document.getElementById('examResultPanel').classList.add('hidden');
+            document.getElementById('examActivePanel').classList.remove('hidden');
+
+            document.getElementById('examProgressText').textContent = `Tổng ${actualCount} câu`;
+            document.getElementById('examTopicLabel').textContent = selectedTopic;
+
+            renderExamQuestions();
+
+            examRemainingSeconds = actualCount * 30;
+            examStartTime = Date.now();
+            updateExamClockDisplay();
+
+            clearInterval(examTimerInterval);
+            examTimerInterval = setInterval(() => {
+                examRemainingSeconds--;
+                updateExamClockDisplay();
+                if (examRemainingSeconds <= 0) {
+                    clearInterval(examTimerInterval);
+                    showToast('Hết giờ làm bài! Hệ thống đang chấm điểm...', 'info');
+                    gradeExam();
+                }
+            }, 1000);
+        }
+
+        function updateExamClockDisplay() {
+            const mins = String(Math.floor(Math.max(0, examRemainingSeconds) / 60)).padStart(2, '0');
+            const secs = String(Math.max(0, examRemainingSeconds) % 60).padStart(2, '0');
+            document.getElementById('examCountdown').textContent = `${mins}:${secs}`;
+        }
+
+        function renderExamQuestions() {
+            const container = document.getElementById('examQuestionsList');
+            container.innerHTML = examQuestions.map((q, idx) => {
+                if (q.type === 'mc') {
+                    return `
+                        <div class="pastel-card rounded-2xl p-5 space-y-3.5">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-accent">Câu ${idx + 1} • Trắc nghiệm</span>
+                                <button type="button" onclick="speakEnglish('${q.word.en.replace(/'/g, "\\'")}')" class="w-8 h-8 rounded-lg pastel-soft text-accent flex items-center justify-center text-xs">
+                                    <i class="fa-solid fa-volume-high"></i>
+                                </button>
+                            </div>
+                            <p class="font-display font-bold text-lg">
+                                Nghĩa của từ <span class="text-accent">"${q.word.en}"</span> <span class="text-xs font-normal opacity-70">(${q.word.pos})</span> là gì?
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                ${q.options.map(opt => `
+                                    <label class="flex items-center gap-2.5 p-3 rounded-xl pastel-soft hover:border-accent cursor-pointer text-sm font-medium transition">
+                                        <input type="radio" name="exam_q_${idx}" value="${opt.id}" onchange="examQuestions[${idx}].userAnswer = '${opt.id}'" class="accent-[var(--accent)] w-4 h-4">
+                                        <span>${opt.vi}</span>
+                                    </label>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    return `
+                        <div class="pastel-card rounded-2xl p-5 space-y-3">
+                            <span class="text-xs font-bold text-accent">Câu ${idx + 1} • Gõ từ tiếng Anh</span>
+                            <p class="font-display font-bold text-lg">
+                                Viết từ tiếng Anh có nghĩa: <span class="text-accent">"${q.word.vi}"</span> <span class="text-xs font-normal opacity-70">(${q.word.pos})</span>
+                            </p>
+                            <input type="text" oninput="examQuestions[${idx}].userAnswer = this.value" placeholder="Nhập đáp án tiếng Anh..." class="w-full px-4 py-3 rounded-xl pastel-soft focus:outline-none focus:ring-2 focus:ring-[var(--accent)] font-semibold text-sm">
+                        </div>
+                    `;
+                }
+            }).join('');
+        }
+
+        function confirmSubmitExam() {
+            const unanswered = examQuestions.filter(q => !q.userAnswer.trim()).length;
+            const msg = unanswered > 0 
+                ? `Bạn còn ${unanswered} câu chưa trả lời. Bạn vẫn muốn nộp bài ngay chứ?`
+                : 'Bạn đã hoàn thành tất cả câu hỏi. Nộp bài và xem điểm ngay?';
+            showConfirm('Nộp bài kiểm tra', msg, gradeExam);
+        }
+
+        function gradeExam() {
+            clearInterval(examTimerInterval);
+            const elapsedSec = Math.round((Date.now() - examStartTime) / 1000);
+            const elapsedStr = `${String(Math.floor(elapsedSec / 60)).padStart(2, '0')}:${String(elapsedSec % 60).padStart(2, '0')}`;
+
+            let correctCount = 0;
+            lastExamWrongItems = [];
+
+            const reviewHtml = examQuestions.map((q, idx) => {
+                let isCorrect = false;
+                let userDisplay = '';
+
+                if (q.type === 'mc') {
+                    isCorrect = Number(q.userAnswer) === q.word.id;
+                    const chosenObj = q.options.find(o => o.id === Number(q.userAnswer));
+                    userDisplay = chosenObj ? chosenObj.vi : '(Bỏ trống)';
+                } else {
+                    const cleanUser = normalizeString(q.userAnswer);
+                    const cleanTarget = normalizeString(q.word.en.replace(/\(.*?\)/g, ''));
+                    isCorrect = cleanUser === cleanTarget || cleanUser === normalizeString(q.word.en);
+                    userDisplay = q.userAnswer.trim() || '(Bỏ trống)';
+                }
+
+                if (isCorrect) correctCount++;
+                else lastExamWrongItems.push({ word: q.word, userDisplay });
+
+                return `
+                    <div class="p-4 rounded-2xl border ${isCorrect ? 'bg-emerald-500/10 border-emerald-500/30' : 'bg-rose-500/10 border-rose-500/30'} flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+                        <div>
+                            <span class="font-bold mr-1.5">Câu ${idx + 1}:</span>
+                            <strong class="text-base">${q.word.en}</strong> <span class="opacity-70">(${q.word.pos})</span> — <span>${q.word.vi}</span>
+                            <div class="text-xs mt-1 opacity-80">
+                                Bạn chọn/nhập: <strong class="${isCorrect ? 'text-emerald-600 dark:text-emerald-300' : 'text-rose-600 dark:text-rose-300'}">${userDisplay}</strong>
+                            </div>
+                        </div>
+                        <span class="px-3 py-1 rounded-full text-xs font-bold self-start sm:self-center ${isCorrect ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white'}">
+                            ${isCorrect ? 'Đúng' : 'Sai'}
+                        </span>
+                    </div>
+                `;
+            }).join('');
+
+            const percent = Math.round((correctCount / examQuestions.length) * 100);
+            const isPassed = percent >= 70;
+
+            document.getElementById('examFinalScore').textContent = `${percent}%`;
+            const passBadge = document.getElementById('examPassBadge');
+            passBadge.textContent = isPassed ? 'ĐẠT (PASS)' : 'CHƯA ĐẠT';
+            passBadge.className = isPassed
+                ? 'text-[10px] font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400'
+                : 'text-[10px] font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400';
+
+            document.getElementById('examResultStats').textContent = `Bạn trả lời đúng ${correctCount}/${examQuestions.length} câu trong ${elapsedStr} (Yêu cầu đạt: ≥ 70%).`;
+            document.getElementById('examResultHeadline').textContent = isPassed ? 'Chúc mừng! Bạn đã vượt qua bài kiểm tra!' : 'Chưa đạt mốc 70% — Hãy ôn tập lại các từ sai nhé!';
+            document.getElementById('examReviewList').innerHTML = reviewHtml;
+
+            const markWrongBtn = document.getElementById('markWrongWordsBtn');
+            if (lastExamWrongItems.length > 0) markWrongBtn.classList.remove('hidden');
+            else markWrongBtn.classList.add('hidden');
+
+            document.getElementById('examActivePanel').classList.add('hidden');
+            document.getElementById('examResultPanel').classList.remove('hidden');
+        }
+
+        function markAllWrongAsUnmastered() {
+            const wrongIds = lastExamWrongItems.map(i => i.word.id);
+            vocabulary.forEach(w => {
+                if (wrongIds.includes(w.id)) w.mastered = false;
+            });
+            saveVocabulary();
+            showToast(`Đã đưa ${wrongIds.length} từ sai vào danh sách "Cần ôn"!`, 'info');
+        }
+
+        function downloadMistakeSheet() {
+            if (lastExamWrongItems.length === 0) {
+                showToast('Bạn không làm sai câu nào! Tuyệt vời!', 'success');
+                return;
+            }
+            const lines = [
+                '=== PHIẾU ÔN TẬP TỪ VỰNG TOEIC LÀM SAI ===',
+                `Ngày kiểm tra: ${new Date().toLocaleDateString('vi-VN')}`,
+                `Tổng số từ cần ôn lại: ${lastExamWrongItems.length}`,
+                '-------------------------------------------',
+                ...lastExamWrongItems.map((item, idx) =>
+                    `${idx + 1}. ${item.word.en} (${item.word.pos}) — ${item.word.vi} [${item.word.topic}]\n   (Đáp án bạn đã chọn: ${item.userDisplay})`
+                )
+            ].join('\n');
+
+            const blob = new Blob([lines], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Phieu_On_Tu_Sai_TOEIC_${new Date().toISOString().slice(0, 10)}.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Đã tải xuống phiếu ôn tập các từ làm sai!', 'success');
+        }
+
+        function resetExamToSetup() {
+            document.getElementById('examResultPanel').classList.add('hidden');
+            document.getElementById('examActivePanel').classList.add('hidden');
+            document.getElementById('examSetupPanel').classList.remove('hidden');
+        }
+
+        // =========================================================================
+        // 10. CHẾ ĐỘ 6: QUẢN LÝ TỪ VỰNG (NO-CODE ADD / BULK / EDIT / JSON & CSV)
+        // =========================================================================
+        function handleAddWord(e) {
+            e.preventDefault();
+            const en = document.getElementById('newEn').value.trim();
+            const pos = document.getElementById('newPos').value;
+            const topic = document.getElementById('newTopic').value.trim() || 'Từ vựng mới';
+            const vi = document.getElementById('newVi').value.trim();
+            const note = document.getElementById('newNote').value.trim();
+
+            if (!en || !vi) return;
+
+            const newId = vocabulary.length > 0 ? Math.max(...vocabulary.map(w => w.id)) + 1 : 1;
+            vocabulary.unshift({ id: newId, en, pos, vi, topic, note, mastered: false, starred: false });
+            saveVocabulary();
+
+            document.getElementById('newEn').value = '';
+            document.getElementById('newVi').value = '';
+            document.getElementById('newNote').value = '';
+            renderTopicPills();
+            applyFilters();
+            showToast(`Đã thêm "${en}" vào bộ từ vựng!`, 'success');
+        }
+
+        function handleBulkImport() {
+            const rawText = document.getElementById('bulkTextarea').value.trim();
+            const topic = document.getElementById('bulkTopicInput').value.trim() || 'Từ vựng bổ sung';
+
+            if (!rawText) {
+                showToast('Vui lòng dán danh sách từ vựng cần thêm!', 'warning');
+                return;
+            }
+
+            const lines = rawText.split('\n');
+            let addedCount = 0;
+            let nextId = vocabulary.length > 0 ? Math.max(...vocabulary.map(w => w.id)) + 1 : 1;
+
+            lines.forEach(line => {
+                const cleanLine = line.trim();
+                if (!cleanLine) return;
+
+                if (cleanLine.includes('|')) {
+                    const parts = cleanLine.split('|').map(p => p.trim());
+                    if (parts.length >= 2 && parts[0]) {
+                        const en = parts[0];
+                        const pos = parts.length >= 3 ? parts[1] : 'phrase';
+                        const vi = parts.length >= 3 ? parts[2] : parts[1];
+                        if (en && vi) {
+                            vocabulary.unshift({ id: nextId++, en, pos, vi, topic, note: '', mastered: false, starred: false });
+                            addedCount++;
+                        }
+                    }
+                } else if (cleanLine.includes(':')) {
+                    const idx = cleanLine.indexOf(':');
+                    const en = cleanLine.slice(0, idx).trim();
+                    const vi = cleanLine.slice(idx + 1).trim();
+                    if (en && vi) {
+                        vocabulary.unshift({ id: nextId++, en, pos: 'phrase', vi, topic, note: '', mastered: false, starred: false });
+                        addedCount++;
+                    }
+                }
+            });
+
+            if (addedCount > 0) {
+                saveVocabulary();
+                document.getElementById('bulkTextarea').value = '';
+                renderTopicPills();
+                applyFilters();
+                showToast(`Đã thêm thành công ${addedCount} từ vựng mới!`, 'success');
+            } else {
+                showToast('Hãy nhập đúng cú pháp: "từ : nghĩa" hoặc "từ | từ loại | nghĩa"', 'error');
+            }
+        }
+
+        function renderManageList() {
+            const container = document.getElementById('manageWordList');
+            document.getElementById('manageListCount').textContent = filteredVocab.length;
+
+            if (filteredVocab.length === 0) {
+                container.innerHTML = `<p class="text-center py-10 opacity-60 text-sm">Không có từ vựng nào khớp với bộ lọc hiện tại.</p>`;
+                return;
+            }
+
+            container.innerHTML = filteredVocab.map(item => `
+                <div class="p-3.5 rounded-2xl pastel-soft flex items-center justify-between gap-3 hover:border-accent transition">
+                    <div class="min-w-0 flex-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" onclick="speakEnglish('${item.en.replace(/'/g, "\\'")}')" class="text-accent hover:opacity-80">
+                                <i class="fa-solid fa-volume-high text-xs"></i>
+                            </button>
+                            <span class="font-bold text-sm sm:text-base">${item.en}</span>
+                            <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-accent-soft text-accent">${item.pos}</span>
+                            <span class="text-[11px] opacity-65">• ${item.topic}</span>
+                        </div>
+                        <p class="text-xs sm:text-sm opacity-90 mt-1">${item.vi}</p>
+                        ${item.note ? `<p class="text-[11px] italic opacity-65 mt-0.5">💡 ${item.note}</p>` : ''}
+                    </div>
+
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button onclick="toggleStarById(${item.id})" title="Yêu thích"
+                            class="w-8 h-8 rounded-xl pastel-card text-amber-500 flex items-center justify-center text-xs transition">
+                            <i class="${item.starred ? 'fa-solid' : 'fa-regular'} fa-star"></i>
+                        </button>
+                        <button onclick="toggleMasteredById(${item.id})" title="${item.mastered ? 'Đánh dấu chưa thuộc' : 'Đánh dấu đã thuộc'}"
+                            class="w-8 h-8 rounded-xl flex items-center justify-center text-xs transition ${item.mastered ? 'bg-emerald-500 text-white' : 'pastel-card opacity-60 hover:opacity-100'}">
+                            <i class="fa-solid fa-check"></i>
+                        </button>
+                        <button onclick="openEditModal(${item.id})" title="Chỉnh sửa"
+                            class="w-8 h-8 rounded-xl pastel-card hover:text-accent flex items-center justify-center text-xs transition">
+                            <i class="fa-solid fa-pen"></i>
+                        </button>
+                        <button onclick="deleteWordById(${item.id})" title="Xóa từ"
+                            class="w-8 h-8 rounded-xl pastel-card hover:text-rose-500 flex items-center justify-center text-xs transition">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleStarById(id) {
+            const item = vocabulary.find(w => w.id === id);
+            if (item) {
+                item.starred = !item.starred;
+                saveVocabulary();
+                applyFilters();
+            }
+        }
+
+        function toggleMasteredById(id) {
+            const item = vocabulary.find(w => w.id === id);
+            if (item) {
+                item.mastered = !item.mastered;
+                saveVocabulary();
+                applyFilters();
+            }
+        }
+
+        function openEditModal(id) {
+            const item = vocabulary.find(w => w.id === id);
+            if (!item) return;
+
+            document.getElementById('editWordId').value = item.id;
+            document.getElementById('editEn').value = item.en;
+            document.getElementById('editPos').value = item.pos;
+            document.getElementById('editTopic').value = item.topic;
+            document.getElementById('editVi').value = item.vi;
+            document.getElementById('editNote').value = item.note || '';
+            document.getElementById('editMastered').checked = !!item.mastered;
+            document.getElementById('editStarred').checked = !!item.starred;
+
+            const modal = document.getElementById('editModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeEditModal() {
+            const modal = document.getElementById('editModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('editWordForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = Number(document.getElementById('editWordId').value);
+            const item = vocabulary.find(w => w.id === id);
+            if (item) {
+                item.en = document.getElementById('editEn').value.trim();
+                item.pos = document.getElementById('editPos').value;
+                item.topic = document.getElementById('editTopic').value.trim();
+                item.vi = document.getElementById('editVi').value.trim();
+                item.note = document.getElementById('editNote').value.trim();
+                item.mastered = document.getElementById('editMastered').checked;
+                item.starred = document.getElementById('editStarred').checked;
+                saveVocabulary();
+                renderTopicPills();
+                applyFilters();
+                closeEditModal();
+                showToast('Đã cập nhật từ vựng!', 'success');
+            }
+        });
+
+        function deleteWordById(id) {
+            const item = vocabulary.find(w => w.id === id);
+            if (!item) return;
+            showConfirm('Xóa từ vựng', `Bạn có chắc muốn xóa từ "${item.en}" khỏi danh sách học?`, () => {
+                vocabulary = vocabulary.filter(w => w.id !== id);
+                saveVocabulary();
+                renderTopicPills();
+                applyFilters();
+                showToast('Đã xóa từ vựng.', 'info');
+            });
+        }
+
+        function exportVocabularyJSON() {
+            const dataStr = JSON.stringify(vocabulary, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `TOEIC_Pastel_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Đã xuất file sao lưu JSON!', 'success');
+        }
+
+        function exportVocabularyCSV() {
+            const header = 'ID,English,PartOfSpeech,Vietnamese,Topic,Mastered,Starred,Note\n';
+            const rows = vocabulary.map(w =>
+                [w.id, `"${w.en.replace(/"/g, '""')}"`, `"${w.pos}"`, `"${w.vi.replace(/"/g, '""')}"`, `"${w.topic.replace(/"/g, '""')}"`, w.mastered, !!w.starred, `"${(w.note || '').replace(/"/g, '""')}"`].join(',')
+            ).join('\n');
+            const blob = new Blob(['\uFEFF' + header + rows], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `TOEIC_Vocabulary_${new Date().toISOString().slice(0, 10)}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Đã xuất file Excel CSV thành công!', 'success');
+        }
+
+        function importVocabularyJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if (Array.isArray(imported) && imported.length > 0 && imported[0].en && imported[0].vi) {
+                        vocabulary = imported;
+                        saveVocabulary();
+                        activeTopic = 'Tất cả';
+                        renderTopicPills();
+                        applyFilters();
+                        showToast(`Đã khôi phục thành công ${imported.length} từ vựng!`, 'success');
+                    } else {
+                        showToast('File JSON không đúng định dạng từ vựng!', 'error');
+                    }
+                } catch (err) {
+                    showToast('Lỗi đọc file JSON!', 'error');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        function confirmResetDefault() {
+            showConfirm(
+                'Khôi phục dữ liệu gốc',
+                'Thao tác này sẽ đưa danh sách về đúng 251 từ vựng TOEIC ban đầu (Buổi 14 đến Buổi 23) và đặt lại tiến độ. Bạn chắc chắn chứ?',
+                () => {
+                    vocabulary = JSON.parse(JSON.stringify(DEFAULT_VOCABULARY));
+                    saveVocabulary();
+                    activeTopic = 'Tất cả';
+                    renderTopicPills();
+                    applyFilters();
+                    showToast('Đã khôi phục toàn bộ 251 từ vựng TOEIC gốc!', 'success');
+                }
+            );
+        }
+
+        window.onload = initApp;
+    </script>
+</body>
+</html>
